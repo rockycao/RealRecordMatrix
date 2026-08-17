@@ -1,0 +1,17 @@
+# —— Caddy 配置片段（已部署到 47.121.29.133 /etc/caddy/Caddyfile，2026-08-16）——
+# 在 s.cyberverses.cn 站点块内（root /var/www 之后）插入：
+#
+    @matrix {
+        path /matrix/*
+    }
+    handle @matrix {
+        basic_auth {
+            rocky $2a$14$IvhSGsiUurXl.JGhmWhvyeKDgOHxZblPNkdC99s6CZ4td03EQLA42
+        }
+        file_server browse
+    }
+#
+# browse = 目录浏览模式：登录后访问 https://s.cyberverses.cn/matrix/out/ 可层层点进目录下载视频；
+# 未登录一律 401（已验证）。
+# 改密码：服务器上执行 caddy hash-password --plaintext '新密码'，替换上面的 $2a$... 后
+#   caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy

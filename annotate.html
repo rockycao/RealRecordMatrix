@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>画面标注 · 边看边标</title>
+<style>
+  body { background:#12141a; color:#e8eaf0; font-family:"Microsoft YaHei",sans-serif; margin:0; padding:16px; }
+  h2 { margin:0 0 8px; font-size:18px; }
+  .sub { color:#8a90a0; font-size:12px; margin-bottom:12px; }
+  .stage { position:relative; display:inline-block; width:100%; max-width:520px; }
+  video { width:100%; max-width:520px; background:#000; border-radius:8px; display:block; }
+  #ov { position:absolute; inset:0; pointer-events:none; }
+  #ov.mode { pointer-events:auto; cursor:crosshair; }
+
+  /* 突出标注：只有文字（无气泡框/圆点）。有坐标 -> 定位在画面；无坐标(x/y留空) -> 全宽字幕 */
+  #ov .mk {
+    position:absolute;
+    color:#ffd166; font-size:15px; font-weight:700;
+    line-height:1.4; white-space:pre-wrap; word-break:break-word;
+    text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 6px rgba(0,0,0,.6);
+    cursor:move; user-select:none; touch-action:none;
+    z-index:5;
+  }
+  /* 突出标注 - 黄底黑字标签样式（用户指定）：box=1 时黄色实底圆角块 + 黑字，任意背景清晰 */
+  #ov .mk.box {
+    color:#111; background:rgba(255,210,0,.88);
+    border-radius:8px; padding:1px 6px; text-shadow:none;
+  }
+  /* 全宽字幕：整段文字全部显示，居中，多条纵向排开不重叠 */
+  #ov .mk.sub {
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; box-sizing:border-box;
+    background:rgba(8,10,16,.82); border-radius:8px;
+    padding:6px 10px; cursor:default;
+  }
+  /* 表格文本编辑（支持回车换行） */
+  textarea.ta {
+    width:100%; box-sizing:border-box; background:#1c1f28; color:#e8eaf0;
+    border:1px solid #333846; border-radius:4px; padding:4px 6px;
+    font-family:inherit; font-size:13px; resize:vertical; overflow:hidden;
+  }
+  /* 浮动文字输入弹层（点画面加字 / 手动加行，支持多行） */
+  .mkedit {
+    position:absolute; z-index:30; background:#1c1f28;
+    border:1px solid #ffd166; border-radius:8px; padding:8px;
+    box-shadow:0 4px 16px rgba(0,0,0,.6);
+  }
+  .mkedit textarea {
+    width:280px; background:#12141a; color:#e8eaf0; border:1px solid #333846;
+    border-radius:4px; padding:6px; font-family:inherit; font-size:13px; resize:vertical;
+  }
+  .mkedit-bar { display:flex; gap:6px; margin-top:6px; justify-content:flex-end; }
+  .mkedit-bar button { padding:4px 10px; font-size:12px; }
+
+  .toolbar { display:flex; gap:8px; align-items:center; margin:12px 0; flex-wrap:wrap; }
+  button { background:#2b6cff; color:#fff; border:0; padding:8px 14px; border-radius:6px; cursor:pointer; font-size:14px; }
+  button.ghost { background:#262a35; }
+  button.danger { background:#c0392b; }
+  button.active { background:#b7791f; outline:2px solid #ffd166; }
+  #now { font-family:Consolas,monospace; color:#ffd166; font-size:16px; margin-left:auto; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; font-size:13px; }
+  th,td { border:1px solid #2a2e3a; padding:4px 6px; text-align:left; vertical-align:top; }
+  th { background:#1c1f28; color:#8a90a0; font-weight:normal; }
+  input[type=text] { width:100%; box-sizing:border-box; background:#1c1f28; color:#e8eaf0; border:1px solid #333846; border-radius:4px; padding:4px 6px; }
+  input.tc { width:132px; font-family:Consolas,monospace; }
+  input.xy { width:46px; background:#1c1f28; color:#ffd166; border:1px solid #333846; border-radius:4px; padding:3px 4px; font-family:Consolas,monospace; }
+  input.fs { width:52px; background:#1c1f28; color:#ffd166; border:1px solid #333846; border-radius:4px; padding:3px 4px; font-family:Consolas,monospace; }
+  input[type=color] { width:26px; height:22px; padding:0; border:1px solid #333846; border-radius:4px; background:#1c1f28; vertical-align:middle; }
+  select.sty { width:74px; font-size:11px; background:#1c1f28; color:#e8eaf0; border:1px solid #333846; border-radius:4px; padding:2px; }
+  .imp { width:16px; height:16px; }
+  #status { color:#5fd08c; font-size:13px; }
+  .hint { color:#8a90a0; font-size:12px; line-height:1.7; margin-top:10px; background:#1c1f28; padding:10px; border-radius:6px; }
+  .hlbadge { color:#ffd166; font-weight:700; }
+  .subtag { color:#5fd08c; font-size:11px; }
+</style>
+</head>
+<body>
+<h2>画面标注：<span id="vname"></span> <span style="color:#5fd08c;font-size:12px">v4</span></h2>
+<div class="sub">语音只是参考——把关键画面讲的话记下来，供承转生成与画面叠加字幕使用</div>
+
+<div class="stage">
+  <video id="v" controls preload="auto"></video>
+  <div id="ov"></div>
+  <div id="mkedit" class="mkedit" style="display:none">
+    <textarea id="mketxt" rows="3" placeholder="标注文字（Enter 换行，Ctrl+Enter 确定，Esc 取消）"></textarea>
+    <div class="mkedit-bar">
+      <button onclick="mkConfirm()">✔ 确定 (Ctrl+Enter)</button>
+      <button class="ghost" onclick="mkCancel()">取消 (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <button onclick="mark()">➕ 标注此画面（取当前时间）</button>
+  <button class="ghost" onclick="addRow()">➕ 手动加一行</button>
+  <button id="btnHl" class="ghost" onclick="toggleHl()">📍 突出标注（点画面加字）</button>
+  <button class="ghost" onclick="addBlockSlot()">🧩 新增块</button>
+  <button class="ghost" onclick="save()">💾 保存到 notes.json</button>
+  <button onclick="buildBlocks()">🧱 分块并保存（生成 blocks.json）</button>
+  <button class="ghost" onclick="reloadServer()">🔄 重载服务器数据</button>
+  <button class="ghost" onclick="exportTxt()">📄 导出纯文本</button>
+  <span id="now">00:00:00:00</span>
+</div>
+<div id="status"></div>
+
+<div class="hint">
+  操作：① 播放到关键画面 → 暂停 → 点「📍 突出标注」→ 在画面上点一下 → 弹层输入文字（**Enter 换行**，Ctrl+Enter 确定）。
+  ② 画面上<b>只显示文字</b>（无气泡框）：可<b>直接拖动</b>调位置，也可在表格「位置 x/y%」微调。
+  <b>文字被限制在画面中心 64% 安全区内</b>（成片 desync 差异裁切最坏单边 17%，预览与成片完全一致）：靠边的标注会被自动拉回安全区边缘，请把文字放在安全区内。
+  ③ 每条可单独设<b>文字颜色 / 字体 / 字号</b>（表格「样式」列，字号 8-48）。
+  ④ 把「位置 x/y%」<b>留空</b> → 变为<b>全宽字幕</b>：整段文字全部显示在画面底部，多条依次排开不重叠。
+  ⑤ 标注按<b>时间段显示</b>（标注模式下也一样，多条不会叠在一起）：编辑某条时把播放头拖到它的时间段。
+  ⑥ 「重要」勾选 = 参与承转/解读；不勾 = 仅参考。
+  ⑦ 分块：每行选「块」归属 → 点「🧱 分块并保存」生成 blocks.json。改完点「💾 保存」。
+  ⑧ 本地有草稿防刷新丢失，点「🔄 重载服务器数据」可丢弃草稿。
+</div>
+
+<table id="tbl">
+  <tr><th>开始</th><th>结束</th><th>画面内容</th><th>样式(颜色/字体/字号)</th><th>块</th><th>重要</th><th>位置 x/y%</th><th></th></tr>
+</table>
+
+<script>
+const FPS = 30;
+const v = document.getElementById('v');
+const ov = document.getElementById('ov');
+v.src = '/video';
+const vname = document.getElementById('vname');
+vname.textContent = '__VNAME__';
+const DRAFT_KEY = 'notes_draft_' + vname.textContent;
+let notes = [];
+let hlMode = false;
+let drag = null;      // {n, startX, startY, x0, y0}
+let suppressClick = false;   // 拖动结束后短暂抑制 click，防止误弹新增标注
+let extraBlocks = 3;         // 下拉预置的空块位数（点「新增块」可增加）
+
+v.addEventListener('timeupdate', () => {
+  document.getElementById('now').textContent = fmt(v.currentTime);
+  updateOverlayHl();
+});
+v.addEventListener('seeking', updateOverlayHl);
+v.addEventListener('play', updateOverlayHl);
+v.addEventListener('pause', updateOverlayHl);
+
+function fmt(t) {
+  const ms = Math.max(0, Math.round(t * 1000));
+  const hh = Math.floor(ms / 3600000);
+  const mm = Math.floor(ms / 60000) % 60;
+  const ss = Math.floor(ms / 1000) % 60;
+  const mi = ms % 1000;
+  return [hh, mm, ss].map(x => String(x).padStart(2, '0')).join(':') + '.' + String(mi).padStart(3, '0');
+}
+function parse(tc) {
+  const s = String(tc).trim();
+  if (s.split(':').length === 4) {
+    const [h, m, sec, f] = s.split(':').map(Number);
+    if ([h, m, sec, f].some(isNaN)) return NaN;
+    return h * 3600 + m * 60 + sec + f / FPS;
+  }
+  const parts = s.split(':');
+  let secs;
+  if (parts.length === 3) {
+    const [h, m, sec] = parts.map(Number);
+    if ([h, m, sec].some(isNaN)) return NaN;
+    secs = h * 3600 + m * 60 + sec;
+  } else if (parts.length === 1) {
+    secs = Number(parts[0]);
+  } else {
+    return NaN;
+  }
+  return isNaN(secs) ? NaN : secs;
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function saveDraft() {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(cleanNotes())); } catch (e) {}
+}
+/* 剔除运行时字段（DOM 引用），保证 notes.json / 草稿数据干净 */
+function cleanNotes() {
+  return notes.map(n => {
+    const c = Object.assign({}, n);
+    delete c._inputs; delete c._el;
+    return c;
+  });
+}
+function clamp01(s) {
+  const x = Number(s);
+  return isNaN(x) ? 0.5 : Math.max(0, Math.min(100, x)) / 100;
+}
+function clampFs(s) {
+  const x = Number(s);
+  return isNaN(x) ? 15 : Math.max(8, Math.min(48, x));
+}
+/* 归一化：旧数据 scale -> fontsize（15×scale），补齐默认颜色/字体 */
+function normalize(n) {
+  if (n && n.kind === 'highlight') {
+    n.fontsize = clampFs(n.fontsize != null ? n.fontsize : Math.round(15 * (n.scale || 1)));
+    n.color = n.color || '#ffd166';
+    n.font = n.font || '微软雅黑';
+    delete n.scale;   // 已换算进 fontsize，不再使用
+  }
+  return n;
+}
+
+function mark() {
+  v.pause();
+  const t = v.currentTime;
+  const r = ov.getBoundingClientRect();
+  openMkEdit(r.left + r.width / 2, r.top + r.height / 2,
+    `画面内容（开始时间已取：${fmt(t)}，结束时间稍后在表格里改；Enter 换行）`, text => {
+      notes.push({ start: Math.round(t * 1000) / 1000, end: Math.round((t + 2) * 1000) / 1000, text, important: true });
+      render();
+      saveDraft();
+    });
+}
+function addRow() {
+  const t = v.currentTime;
+  notes.push({ start: Math.round(t * 1000) / 1000, end: Math.round((t + 2) * 1000) / 1000, text: '', important: true });
+  render();
+  saveDraft();
+}
+
+function toggleHl() {
+  hlMode = !hlMode;
+  ov.classList.toggle('mode', hlMode);
+  document.getElementById('btnHl').classList.toggle('active', hlMode);
+  updateOverlayHl();
+  statusMsg(hlMode ? '📍 标注模式：点画面新增文字；仅显示当前时间窗内的标注（不重叠），拖播放头到对应时间段编辑' : '已退出标注模式（文字按时间段显示）');
+}
+
+/* 标注模式下点画面 -> 新增突出标注（有坐标，多行文字弹层） */
+ov.addEventListener('click', e => {
+  if (!hlMode || drag || suppressClick) return;
+  v.pause();
+  const rect = ov.getBoundingClientRect();
+  const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+  const t = v.currentTime;
+  openMkEdit(e.clientX, e.clientY,
+    `突出标注文字（显示在画面上，时间 ${fmt(t)}；Enter 换行）`, text => {
+      notes.push(normalize({ start: Math.round(t * 1000) / 1000, end: Math.round((t + 3) * 1000) / 1000,
+                   text, important: true, kind: 'highlight',
+                   x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 }));
+      render();
+      saveDraft();
+      statusMsg('✔ 已添加：拖动文字调位置；样式列可改颜色/字体/字号；x/y 留空变全宽字幕');
+    });
+});
+
+/* ---------------- 多行文字输入弹层（替代 prompt） ---------------- */
+let mkCtx = null;   // {onOk(text)}
+function openMkEdit(clientX, clientY, placeholder, onOk) {
+  const stageEl = document.querySelector('.stage');
+  const stageRect = stageEl.getBoundingClientRect();
+  const el = document.getElementById('mkedit');
+  const ta = document.getElementById('mketxt');
+  ta.value = '';
+  ta.placeholder = placeholder;
+  el.style.display = 'block';
+  const ew = 320, eh = 170;
+  let l = clientX - stageRect.left + 10, t = clientY - stageRect.top + 10;
+  l = Math.max(4, Math.min(stageRect.width - ew - 4, l));
+  t = Math.max(4, Math.min(stageRect.height - eh - 4, t));
+  el.style.left = l + 'px';
+  el.style.top = t + 'px';
+  mkCtx = { onOk };
+  ta.focus();
+}
+function mkConfirm() {
+  const ta = document.getElementById('mketxt');
+  const text = ta.value.trim();
+  const ctx = mkCtx;
+  closeMkEdit();
+  if (ctx && text) ctx.onOk(text);
+}
+function mkCancel() { closeMkEdit(); }
+function closeMkEdit() {
+  document.getElementById('mkedit').style.display = 'none';
+  mkCtx = null;
+}
+document.getElementById('mketxt').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); mkCancel(); }
+  else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); mkConfirm(); }
+});
+
+/* ---------------- 拖拽：移动文字位置 ---------------- */
+function bindDrag(el, n) {
+  el.addEventListener('pointerdown', e => {
+    if (!hlMode) return;
+    e.preventDefault();
+    drag = { n, startX: e.clientX, startY: e.clientY, x0: n.x || 0.5, y0: n.y || 0.5 };
+    el.setPointerCapture(e.pointerId);
+  });
+}
+window.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const rect = ov.getBoundingClientRect();
+  const dx = (e.clientX - drag.startX) / rect.width;
+  const dy = (e.clientY - drag.startY) / rect.height;
+  drag.n.x = Math.max(DESYNC_M, Math.min(1 - DESYNC_M, drag.x0 + dx));
+  drag.n.y = Math.max(DESYNC_M, Math.min(1 - DESYNC_M, drag.y0 + dy));
+  posMk(drag.n);
+  syncRow(drag.n);
+  saveDraft();
+});
+window.addEventListener('pointerup', () => {
+  if (drag) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 80); }
+  drag = null;
+});
+window.addEventListener('pointercancel', () => { drag = null; });
+
+/* ---------------- 渲染 ---------------- */
+function blockSelect(n) {
+  const s = document.createElement('select');
+  const maxB = notes.reduce((m, x) => Math.max(m, x.block || 0), 0);
+  const opts = [['', '（未分块）']];
+  for (let i = 1; i <= maxB + extraBlocks; i++) {
+    opts.push([String(i), i > maxB ? '块' + i + ' ➕新建' : '块' + i]);
+  }
+  opts.forEach(([val, label]) => {
+    const o = document.createElement('option');
+    o.value = val; o.textContent = label;
+    if (String(n.block || '') === val) o.selected = true;
+    s.appendChild(o);
+  });
+  s.style.width = '88px';
+  s.onchange = () => { n.block = s.value === '' ? null : Number(s.value); saveDraft(); };
+  return s;
+}
+function addBlockSlot() {
+  extraBlocks += 1;
+  render();
+  const maxB = notes.reduce((m, x) => Math.max(m, x.block || 0), 0);
+  statusMsg('✔ 已增加可选块（现可新建到 块' + (maxB + extraBlocks) + '），在「块」列下拉选择');
+}
+
+function render() {
+  const tb = document.getElementById('tbl');
+  while (tb.rows.length > 1) tb.deleteRow(1);
+  notes.forEach((n, i) => {
+    normalize(n);
+    const tr = tb.insertRow();
+    const c1 = tr.insertCell(); const c2 = tr.insertCell(); const c3 = tr.insertCell();
+    const c4 = tr.insertCell(); const c5 = tr.insertCell(); const c6 = tr.insertCell();
+    const c7 = tr.insertCell(); const c8 = tr.insertCell();
+    c1.innerHTML = '<input class="tc" value="' + esc(fmt(n.start)) + '">';
+    c2.innerHTML = '<input class="tc" value="' + esc(fmt(n.end)) + '">';
+    const hlBadge = n.kind === 'highlight' ? '<span class="hlbadge">🌟 </span>' : '';
+    c3.innerHTML = hlBadge + '<textarea class="ta" rows="1">' + esc(n.text || '') + '</textarea>';
+    const ta = c3.querySelector('textarea');
+    fitTA(ta);
+    ta.oninput = () => { fitTA(ta); };
+    ta.onchange = e => { n.text = e.target.value; updateMkStyle(n); saveDraft(); };
+    if (n.kind === 'highlight') {
+      const fontOpts = ['微软雅黑', '宋体', '黑体', '楷体', '仿宋']
+        .map(f => `<option value="${f}"${(n.font || '微软雅黑') === f ? ' selected' : ''}>${f}</option>`).join('');
+      const boxOpts = '<option value="">纯文字</option>' +
+                      '<option value="1"' + ((n.box === true || n.box === 1) ? ' selected' : '') + '>黄底黑字</option>';
+      c4.innerHTML = (n.x != null && n.y != null
+                      ? '<select class="mkbox" style="width:64px;font-size:11px">' + boxOpts + '</select>'
+                      : '') +
+                     '<input type="color" value="' + esc(n.color || '#ffd166') + '">' +
+                     '<select class="sty">' + fontOpts + '</select>' +
+                     '<input class="fs" type="number" min="8" max="48" step="1" value="' + (n.fontsize || 15) + '">';
+      const boxSel = c4.querySelector('.mkbox');
+      if (boxSel) boxSel.onchange = e => { n.box = e.target.value === '1'; updateMkStyle(n); saveDraft(); };
+      c4.querySelector('input[type=color]').onchange = e => { n.color = e.target.value; updateMkStyle(n); saveDraft(); };
+      c4.querySelector('select').onchange = e => { n.font = e.target.value; updateMkStyle(n); saveDraft(); };
+      c4.querySelector('input.fs').onchange = e => { n.fontsize = clampFs(e.target.value); updateMkStyle(n); saveDraft(); };
+    }
+    c5.appendChild(blockSelect(n));
+    c6.innerHTML = '<input type="checkbox" class="imp" ' + (n.important !== false ? 'checked' : '') + '>';
+    const inp = { x: null, y: null };
+    if (n.kind === 'highlight') {
+      const sub = (n.x == null || n.y == null);
+      const px = sub ? '' : Math.round((n.x || 0.5) * 100);
+      const py = sub ? '' : Math.round((n.y || 0.5) * 100);
+      c7.innerHTML = '<input class="xy" type="number" min="0" max="100" step="1" placeholder="x" value="' + px + '">' +
+                     '<input class="xy" type="number" min="0" max="100" step="1" placeholder="y" value="' + py + '">' +
+                     '<span class="subtag">' + (sub ? '📝字幕' : '') + '</span>';
+      inp.x = c7.querySelectorAll('input')[0];
+      inp.y = c7.querySelectorAll('input')[1];
+      inp.x.onchange = e => { setXY(n, inp, e.target.value, inp.y.value); };
+      inp.y.onchange = e => { setXY(n, inp, inp.x.value, e.target.value); };
+    } else {
+      c7.textContent = '';
+    }
+    c8.innerHTML = '<button class="danger" onclick="del(' + i + ')">删</button>';
+    c1.querySelector('input').onchange = e => { const x = parse(e.target.value); if (!isNaN(x)) { n.start = x; saveDraft(); } };
+    c2.querySelector('input').onchange = e => { const x = parse(e.target.value); if (!isNaN(x)) { n.end = x; saveDraft(); } };
+    c6.querySelector('input').onchange = e => { n.important = e.target.checked; saveDraft(); };
+    n._inputs = inp;
+  });
+  renderOverlay();
+}
+
+/* 位置输入：两个都填 -> 气泡定位；任一留空 -> 全宽字幕（x/y 置空） */
+function setXY(n, inp, xv, yv) {
+  if (xv === '' || yv === '') {
+    n.x = null; n.y = null;
+  } else {
+    n.x = clamp01(xv); n.y = clamp01(yv);
+  }
+  render();
+  saveDraft();
+}
+
+function del(i) { notes.splice(i, 1); render(); saveDraft(); }
+
+/* 表格 textarea 自适应高度（支持多行） */
+function fitTA(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = ta.scrollHeight + 'px';
+}
+
+function renderOverlay() {
+  while (ov.firstChild) ov.removeChild(ov.firstChild);
+  notes.forEach(n => {
+    if (n.kind !== 'highlight') return;
+    const el = document.createElement('div');
+    const sub = (n.x == null || n.y == null);
+    const box = !sub && (n.box === true || n.box === 1);
+    el.className = 'mk' + (sub ? ' sub' : '') + (box ? ' box' : '');
+    el.textContent = n.text || '';
+    el.style.color = box ? '#111' : (n.color || '#ffd166');
+    el.style.fontFamily = n.font || '微软雅黑';
+    ov.appendChild(el);
+    n._el = el;
+    if (sub) {
+      sizeMk(n);   // 设字号/宽度
+      // 字幕不可拖动，位置由 layoutSubs 自动排
+    } else {
+      sizeMk(n);
+      posMk(n);
+      bindDrag(el, n);
+    }
+  });
+  updateOverlayHl();
+}
+
+function updateMkStyle(n) {
+  if (!n._el) return;
+  n._el.textContent = n.text || '';
+  const box = (n.box === true || n.box === 1);
+  n._el.className = 'mk' +
+    ((n.x == null || n.y == null) ? ' sub' : '') +
+    (box && n.x != null ? ' box' : '');
+  n._el.style.color = box ? '#111' : (n.color || '#ffd166');
+  n._el.style.fontFamily = n.font || '微软雅黑';
+  if (n.x != null && n.y != null) {
+    sizeMk(n); posMk(n);
+  } else {
+    sizeMk(n); layoutSubs();
+  }
+  syncRow(n);
+}
+
+/* DESYNC_MARGIN：与 pipeline.py 一致（desync 差异裁切最坏单边 17%，统一留 18% 安全区） */
+const DESYNC_M = 0.18;
+
+/* 字号按实际视频宽缩放（所见即所得：预览字号/显示宽 = 成片字号/视频宽，任意分辨率一致）；
+   宽度与成片 render_mark_png/render_sub_png 一致：文字全部约束在中心 64%（安全区）内 */
+function sizeMk(n) {
+  if (!n._el) return;
+  const vw = v.videoWidth || 368;          // 实际视频宽（video 加载后可用）
+  const k = (ov.clientWidth || 368) / vw;  // 预览像素 / 成片像素
+  const fs = Math.round(clampFs(n.fontsize || 15) * k);
+  n._el.style.fontSize = fs + 'px';
+  if (n.x == null || n.y == null) {
+    // 全宽字幕：成片 render_sub_png 宽 = vw×(1-2M)，左缘 = M×vw
+    n._el.style.width = (ov.clientWidth * (1 - 2 * DESYNC_M)) + 'px';
+    n._el.style.left = (ov.clientWidth * DESYNC_M) + 'px';
+  } else {
+    // 定位气泡：成片 max_w = vw×(1-2M)-8（-8 为内边距，按 k 换算到预览）
+    n._el.style.maxWidth = (ov.clientWidth * (1 - 2 * DESYNC_M) - 8 * k) + 'px';
+    n._el.style.width = 'auto';
+  }
+}
+
+/* 锚点=文字中心对准标注坐标；clamp 保证文字完整在 desync 安全区内（与成片 overlay_highlights 一致） */
+function posMk(n) {
+  if (!n._el) return;
+  const x = Math.max(DESYNC_M, Math.min(1 - DESYNC_M, n.x || 0.5));
+  const y = Math.max(DESYNC_M, Math.min(1 - DESYNC_M, n.y || 0.5));
+  const w = n._el.offsetWidth || 40, h = n._el.offsetHeight || 20;
+  const ovW = ov.clientWidth, ovH = ov.clientHeight;
+  const sx = ovW * DESYNC_M, sy = ovH * DESYNC_M;   // 安全区边距
+  let l = x * ovW - w / 2;
+  let t = y * ovH - h / 2;
+  l = Math.max(sx, Math.min(ovW - sx - w, l));
+  t = Math.max(sy, Math.min(ovH - sy - h, t));
+  n._el.style.left = l + 'px';
+  n._el.style.top = t + 'px';
+}
+function syncRow(n) {
+  const inp = n._inputs;
+  if (!inp || !inp.x) return;
+  const sub = (n.x == null || n.y == null);
+  inp.x.value = sub ? '' : Math.round((n.x || 0.5) * 100);
+  inp.y.value = sub ? '' : Math.round((n.y || 0.5) * 100);
+  const tag = inp.x.parentElement.querySelector('.subtag');
+  if (tag) tag.textContent = sub ? '📝字幕' : '';
+}
+/* 全宽字幕：安全区下界（画面 82% 处）往上依次排开不重叠（与成片 overlay_highlights 一致） */
+function layoutSubs() {
+  const k = 368 / (ov.clientWidth || 368);
+  const visible = notes.filter(n => n.kind === 'highlight' && (n.x == null || n.y == null)
+    && n._el && n._el.style.display !== 'none');
+  let bottom = ov.clientHeight * DESYNC_M;   // 从安全区下界(1-M)起排：bottom 累计占用高度
+  for (let i = visible.length - 1; i >= 0; i--) {
+    const el = visible[i]._el;
+    const h = el.offsetHeight || 20;
+    el.style.top = (ov.clientHeight - bottom - h) + 'px';
+    bottom += h + 6 * k;
+  }
+}
+function updateOverlayHl() {
+  // 只显示当前播放时间窗内的标注（标注模式下也一样，避免多条叠在一起影响编辑）；
+  // 编辑某条时把播放头拖到该标注时间段即可。
+  notes.forEach(n => {
+    if (!n._el) return;
+    const inWin = (v.currentTime >= n.start && v.currentTime <= n.end);
+    n._el.style.display = inWin ? '' : 'none';
+  });
+  layoutSubs();
+}
+
+async function buildBlocks() {
+  const groups = {};
+  notes.forEach((n, i) => { if (n.block) (groups[n.block] = groups[n.block] || []).push(i); });
+  const ids = Object.keys(groups).map(Number).sort((a, b) => a - b);
+  if (!ids.length) { statusMsg('✘ 请先在表格「块」列给标注选择归属块，再点分块'); return; }
+  const blocks = ids.map((bid, j) => {
+    const idxs = groups[bid].sort((a, b) => notes[a].start - notes[b].start);
+    const ns = idxs.map(i => notes[i]);
+    const start = Math.min(...ns.map(x => x.start));
+    const end = Math.max(...ns.map(x => x.end));
+    const hls = ns.filter(x => x.kind === 'highlight').map(x => x.text);
+    return { id: j + 1, start: Math.round(start * 1000) / 1000, end: Math.round(end * 1000) / 1000,
+             title: ns[0].text.slice(0, 14), note_ids: idxs,
+             duration_sec: Math.round((end - start) * 1000) / 1000,
+             text: ns.map(x => x.text).join('；'),
+             highlights: hls };
+  });
+  const r = await fetch('/blocks', { method: 'POST', body: JSON.stringify({ blocks }, null, 2) });
+  statusMsg(r.ok ? '✔ 已生成 ' + blocks.length + ' 个块并保存到 blocks.json' : '✘ 块保存失败');
+}
+
+function statusMsg(s) {
+  const el = document.getElementById('status');
+  el.textContent = s;
+  setTimeout(() => el.textContent = '', 3000);
+}
+async function save() {
+  const r = await fetch('/notes', { method: 'POST', body: JSON.stringify(cleanNotes(), null, 2) });
+  statusMsg(r.ok ? '✔ 已保存 ' + notes.length + ' 条到 notes.json' : '✘ 保存失败：' + r.status);
+}
+async function reloadServer() {
+  if (!confirm('丢弃本地草稿，重新加载服务器上的 notes.json？')) return;
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  await loadNotes();
+  statusMsg('✔ 已重载服务器数据');
+}
+function exportTxt() {
+  const lines = notes.filter(n => n.important !== false)
+    .map(n => `[${fmt(n.start)} -> ${fmt(n.end)}] ${n.text}`);
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    statusMsg('✔ 纯文本已复制到剪贴板');
+  }).catch(() => {
+    prompt('复制下面内容：', lines.join('\n'));
+  });
+}
+
+async function loadNotes() {
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch (e) {}
+  if (Array.isArray(draft) && draft.length) {
+    notes = draft.map(normalize);
+    statusMsg('✔ 已加载本地草稿（未保存到服务器，请点「保存」）');
+  } else {
+    try {
+      const r = await fetch('/notes');
+      notes = (await r.json()).map(normalize);
+      if (!Array.isArray(notes)) notes = [];
+    } catch (e) { notes = []; }
+  }
+  render();
+}
+loadNotes();
+</script>
+</body>
+</html>

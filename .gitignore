@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# 密钥（绝不提交）
+*.key
+
+# 视频/媒体生成物
+*.mp4
+*.mp3
+
+# pipeline 输出产物
+out/
+preview/
+chapters_export/
+deploy/matrix-site/out/
+deploy/matrix-site.zip
+__pycache__/
+chapters.json

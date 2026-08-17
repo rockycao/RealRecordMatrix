@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>短视频矩阵发布管理</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222c; --line:#2a2f3b;
+    --text:#e8eaf0; --dim:#8b93a5; --gold:#d4af37; --gold2:#b8962e;
+    --blue:#4f8cff; --green:#35c26b; --red:#e5484d; --orange:#f0883e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; font-size:14px;}
+  .wrap{max-width:1280px; margin:0 auto; padding:20px;}
+  header{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;}
+  header h1{font-size:22px; letter-spacing:1px;}
+  header h1 .g{color:var(--gold);}
+  .stats{display:flex; gap:10px; flex-wrap:wrap;}
+  .stat{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 14px; display:flex; flex-direction:column; align-items:center; min-width:72px;}
+  .stat b{font-size:20px;}
+  .stat span{color:var(--dim); font-size:12px; margin-top:2px;}
+  .stat.s-未发布 b{color:var(--orange);} .stat.s-完成 b{color:var(--green);} .stat.s-下架 b{color:var(--blue);} .stat.s-删除 b{color:var(--red);}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:16px;}
+  .panel h2{font-size:15px; margin-bottom:10px; color:var(--gold);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr;}}
+  .acct-row{display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px dashed var(--line);}
+  .acct-row:last-child{border-bottom:none;}
+  .acct-row .tag{background:var(--panel2); border:1px solid var(--line); border-radius:6px; padding:3px 10px; font-weight:bold; min-width:48px; text-align:center;}
+  .acct-row input[type=text]{background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:6px 10px; width:170px;}
+  .acct-row .plats{display:flex; gap:8px; flex-wrap:wrap;}
+  .chk{display:flex; align-items:center; gap:4px; cursor:pointer; color:var(--dim);}
+  .chk input{accent-color:var(--gold);}
+  .btn{background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:7px; padding:7px 14px; cursor:pointer; font-size:13px; transition:all .15s;}
+  .btn:hover{border-color:var(--gold); color:var(--gold);}
+  .btn.primary{background:var(--gold); border-color:var(--gold); color:#14161b; font-weight:bold;}
+  .btn.primary:hover{background:var(--gold2);}
+  .btn.sm{padding:4px 9px; font-size:12px;}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .toolbar select,.toolbar input[type=search]{background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:7px; padding:7px 10px;}
+  .toolbar .spacer{flex:1;}
+  .rules{display:flex; gap:14px; flex-wrap:wrap; align-items:center; color:var(--dim); font-size:13px;}
+  .rules label{display:flex; align-items:center; gap:5px;}
+  .rules input{width:56px; background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:4px 6px;}
+  /* schedule output */
+  #schedOut{display:none; margin-top:12px;}
+  #schedOut table{width:100%; border-collapse:collapse; font-size:13px;}
+  #schedOut th,#schedOut td{border-bottom:1px solid var(--line); padding:6px 8px; text-align:left;}
+  #schedOut th{color:var(--dim); font-weight:normal;}
+  #schedOut .date{color:var(--gold); font-weight:bold; white-space:nowrap;}
+  /* periods */
+  .period{background:var(--panel); border:1px solid var(--line); border-radius:10px; margin-bottom:18px; overflow:hidden;}
+  .period-head{display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--panel2); border-bottom:1px solid var(--line); flex-wrap:wrap;}
+  .period-head .pid{font-size:16px; font-weight:bold; color:var(--gold);}
+  .period-head .ptitle{color:var(--text);}
+  .period-head .pmuted{color:var(--dim); font-size:12px;}
+  .period-head .badge{margin-left:auto; color:var(--dim); font-size:12px;}
+  table.vt{width:100%; border-collapse:collapse;}
+  .vt th{color:var(--dim); font-weight:normal; font-size:12px; text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); background:var(--panel);}
+  .vt td{padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  .vt tr:last-child td{border-bottom:none;}
+  .vt tr:hover td{background:rgba(212,175,55,.04);}
+  .vt img.thumb{width:44px; height:78px; object-fit:cover; border-radius:5px; border:1px solid var(--line); display:block;}
+  .dl{display:block; margin-top:5px; text-align:center; text-decoration:none;}
+  .vtitle{max-width:230px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .vtitle small{display:block; color:var(--dim); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .acct{white-space:nowrap;}
+  .acct .phone{color:var(--dim); font-size:12px; display:block;}
+  select.plat{background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:4px 6px;}
+  .status-btns{display:flex; gap:4px;}
+  .status-btns .btn{padding:4px 8px; font-size:12px; border-radius:6px;}
+  .status-btns .btn.active{font-weight:bold;}
+  .status-btns .btn[data-s="未发布"].active{background:var(--orange); border-color:var(--orange); color:#14161b;}
+  .status-btns .btn[data-s="完成"].active{background:var(--green); border-color:var(--green); color:#14161b;}
+  .status-btns .btn[data-s="下架"].active{background:var(--blue); border-color:var(--blue); color:#14161b;}
+  .status-btns .btn[data-s="删除"].active{background:var(--red); border-color:var(--red); color:#14161b;}
+  .vt input[type=date],.vt input[type=text]{background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:6px; padding:5px 7px; font-size:12px;}
+  .vt input[type=text]{width:150px;}
+  .muted{color:var(--dim); font-size:12px;}
+  .tip{color:var(--dim); font-size:12px; line-height:1.7;}
+  .tip b{color:var(--gold);}
+  .empty{padding:30px; text-align:center; color:var(--dim);}
+  footer{margin:24px 0 40px; color:var(--dim); font-size:12px; text-align:center; line-height:1.8;}
+  #toast{position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#2a2f3b; color:var(--text); border:1px solid var(--gold); border-radius:8px; padding:10px 18px; font-size:13px; display:none; z-index:99;}
+  #modal{position:fixed; inset:0; background:rgba(0,0,0,.68); display:none; align-items:center; justify-content:center; z-index:98; padding:20px;}
+  #modal .mbox{background:var(--panel); border:1px solid var(--gold); border-radius:10px; max-width:560px; width:100%; max-height:82vh; display:flex; flex-direction:column;}
+  #modal .mhead{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap;}
+  #modal .mbody{overflow:auto; padding:14px 16px; font-size:13px; line-height:1.9; white-space:pre-wrap; word-break:break-all; margin:0; font-family:inherit;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📱 短视频矩阵 <span class="g">发布管理</span></h1>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="panel" id="loadPanel" style="display:none;">
+    <h2>数据加载</h2>
+    <p class="tip" id="loadTip"></p>
+    <div style="margin-top:10px;">
+      <button class="btn primary" onclick="document.getElementById('fileIn').click()">📂 选择 videos.json 导入</button>
+      <input type="file" id="fileIn" accept=".json" style="display:none" onchange="importFile(event)">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>账号管理（手机号 / 平台）</h2>
+      <div id="acctList"></div>
+      <p class="tip" style="margin-top:8px;">手机号填后四位即可（如 138****1234）；平台勾选决定每账号可发布的平台。</p>
+    </div>
+    <div class="panel">
+      <h2>错开发布规则（防“高度相似”判定）</h2>
+      <div class="rules" id="rulesBox"></div>
+      <p class="tip" style="margin-top:10px;">
+        <b>同素材同平台间隔</b>：同一素材在同一平台上的多个变体画面主体相同，必须错开天数，防平台“高度相似”判定；<br>
+        <b>同平台同日可发多条</b>（不同素材；同一素材跨平台、同一手机号同日均不限条数），上限由“每平台每天”控制。<br>
+        排期建议从明天开始，仅排「未发布 / 下架」的变体；生成后可先看再应用。
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>一键排期建议</h2>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <button class="btn primary" onclick="genSchedule()">⏱ 生成错开发布排期</button>
+      <button class="btn" onclick="applySchedule()">✅ 应用到页面（写入排期日）</button>
+      <span class="muted">从明天开始排，仅排「未发布 / 下架」的变体；生成后可先看再应用。</span>
+    </div>
+    <div id="schedOut"></div>
+  </div>
+
+  <div class="panel">
+    <div class="toolbar">
+      <h2 style="margin:0;">发布台账</h2>
+      <div class="spacer"></div>
+      <select id="fStatus"><option value="">全部状态</option><option>未发布</option><option>完成</option><option>下架</option><option>删除</option></select>
+      <select id="fAcct"><option value="">全部手机号</option></select>
+      <select id="fPlat"><option value="">全部平台</option></select>
+      <input type="search" id="fQ" placeholder="搜索标题/话题…" style="width:180px;">
+      <button class="btn primary" onclick="exportJson()">⬇ 导出 videos.json</button>
+      <button class="btn" onclick="document.getElementById('fileIn').click()">📂 导入</button>
+    </div>
+  </div>
+
+  <div id="periods"></div>
+  <div class="empty" id="empty" style="display:none;">没有符合条件的视频</div>
+
+  <footer>
+    数据保存在 <b>videos.json</b>：页面改完点「导出 videos.json」下载覆盖保存。<br>
+    纯静态页面：双击打开可看；用 <b>python -m http.server</b> 或 <b>npx serve</b> 起本地服务可自动加载并直接预览封面/视频。<br>
+    <b>📱 手机端下载视频</b>：点「▶ 视频」新页播放，播放器内保存/分享（iOS 右上角分享→存储视频；安卓播放器内下载）；<br>
+    或点「🔗 链接」复制直链，粘到手机浏览器/下载器下载。微信内打开受限时，点右上角「用浏览器打开」。
+  </footer>
+</div>
+<div id="toast"></div>
+<div id="modal" onclick="if(event.target===this)closeText()">
+  <div class="mbox">
+    <div class="mhead">
+      <b id="mTitle">发布文案</b>
+      <span style="display:flex; gap:8px;">
+        <button class="btn sm primary" onclick="copyModal()">📋 复制全文</button>
+        <button class="btn sm" onclick="closeText()">关闭</button>
+      </span>
+    </div>
+    <pre class="mbody" id="mBody"></pre>
+  </div>
+</div>
+<script>
+"use strict";
+const LS_KEY = "matrix_state_v1";
+const STATUSES = ["未发布", "完成", "下架", "删除"];
+let state = null;          // {meta, periods}
+let baseJsonName = "videos.json";
+
+/* ---------- 加载 ---------- */
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",2200); }
+
+function loadFromStorage(){
+  try{ const s=localStorage.getItem(LS_KEY); if(s){ state=JSON.parse(s); return true; } }catch(e){}
+  return false;
+}
+function saveStorage(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+
+async function fetchJson(){
+  const res = await fetch("./videos.json", {cache:"no-store"});
+  if(!res.ok) throw new Error(res.status);
+  return await res.json();
+}
+
+async function boot(){
+  if(loadFromStorage()){
+    render();
+    return;
+  }
+  try{
+    state = await fetchJson();
+    render();
+  }catch(e){
+    document.getElementById("loadPanel").style.display = "block";
+    document.getElementById("loadTip").innerHTML =
+      "未能自动加载 <b>videos.json</b>（直接双击打开 HTML 时浏览器禁止读取本地 json）。" +
+      "两种方式任选：<br>① 点击下方按钮选择本目录下的 <b>videos.json</b> 导入；" +
+      "② 在目录里运行 <b>python -m http.server 8000</b> 后访问 <b>http://localhost:8000/matrix.html</b>。";
+    render(); // 空状态渲染提示
+  }
+}
+
+/* ---------- 渲染 ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function phoneOf(acctId){
+  const a = (state.meta.accounts||[]).find(x=>x.id===acctId);
+  return a && a.phone ? a.phone : "";
+}
+function acctLabel(v){
+  const p = phoneOf(v.account);
+  return `<span class="acct">${esc(v.account)}${p?`<span class="phone">${esc(p)}</span>`:""}</span>`;
+}
+
+function renderStats(){
+  const count = s => state.periods.flatMap(p=>p.variants).filter(v=>v.status===s).length;
+  const total = state.periods.flatMap(p=>p.variants).length;
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${total}</b><span>总数</span></div>` +
+    STATUSES.map(s=>`<div class="stat s-${s}"><b>${count(s)}</b><span>${s}</span></div>`).join("");
+}
+
+function renderAccounts(){
+  const accs = state.meta.accounts || [];
+  document.getElementById("acctList").innerHTML = accs.map(a=>`
+    <div class="acct-row">
+      <span class="tag">${esc(a.id)}</span>
+      <input type="text" value="${esc(a.phone)}" placeholder="手机号(可后四位)" data-acct="${esc(a.id)}" onchange="setPhone('${esc(a.id)}',this.value)">
+      <div class="plats">${(a.platforms||[]).map(p=>`
+        <label class="chk"><input type="checkbox" checked onchange="togglePlat('${esc(a.id)}','${esc(p)}',this.checked)">${esc(p)}</label>`).join("")}</div>
+    </div>`).join("");
+}
+
+function renderRules(){
+  const r = state.meta.schedule_rules || {};
+  const box = document.getElementById("rulesBox");
+  box.innerHTML = `
+    <label>同素材同平台间隔 ≥ <input type="number" min="1" value="${r.same_period_platform_spread_days||2}" onchange="setRule('same_period_platform_spread_days',+this.value)"> 天</label>
+    <label>每平台每天 ≤ <input type="number" min="1" value="${r.per_platform_per_day||3}" onchange="setRule('per_platform_per_day',+this.value)"> 条</label>`;
+}
+
+function variantRow(v){
+  const plat = (state.meta.accounts||[]).find(a=>a.id===v.account)?.platforms || ["视频号","抖音","快手"];
+  const fpath = (v.file||"").replace(/\\/g,"/");   // 反斜杠 → 正斜杠（URL 用）
+  const vurl = v._period ? `out/${esc(v._period)}/${esc(fpath)}` : "";
+  return `<tr data-period="${esc(v._period)}" data-id="${esc(v.id)}">
+    <td>${v.cover?`<img class="thumb" src="${esc(v.cover)}" onerror="this.style.visibility='hidden'">`:"<span class='muted'>—</span>"}
+      ${vurl?`<a class="btn sm dl" href="${vurl}" target="_blank" title="新页播放，播放器内可保存/分享">▶ 视频</a>
+      <button class="btn sm dl" onclick="copyLink('${vurl}')" title="复制视频直链，粘到浏览器/下载器">🔗 链接</button>`:""}</td>
+    <td class="vtitle"><b>${esc(v.id)}</b><small>${esc(v.title)}</small><small class="muted">${esc((v.topics||[]).join(" "))}</small></td>
+    <td>${acctLabel(v)}</td>
+    <td><select class="plat" onchange="setPlat('${esc(v._period)}','${esc(v.id)}',this.value)">
+      ${plat.map(p=>`<option ${p===v.platform?"selected":""}>${esc(p)}</option>`).join("")}</select></td>
+    <td><div class="status-btns">${STATUSES.map(s=>
+      `<button class="btn ${v.status===s?"active":""}" data-s="${s}" onclick="setStatus('${esc(v._period)}','${esc(v.id)}','${s}')">${s}</button>`).join("")}</div></td>
+    <td><input type="date" value="${esc(v.scheduled_at||"")}" onchange="setField('${esc(v._period)}','${esc(v.id)}','scheduled_at',this.value)"></td>
+    <td><input type="date" value="${esc(v.published_at||"")}" onchange="setField('${esc(v._period)}','${esc(v.id)}','published_at',this.value)"></td>
+    <td><input type="text" value="${esc(v.url||"")}" placeholder="发布链接" onchange="setField('${esc(v._period)}','${esc(v.id)}','url',this.value)"></td>
+    <td><button class="btn sm" onclick="showText('${esc(v._period)}','${esc(v.id)}')">📋 文案</button></td>
+  </tr>`;
+}
+
+function filtered(){
+  const fs=document.getElementById("fStatus").value, fa=document.getElementById("fAcct").value,
+        fp=document.getElementById("fPlat").value, fq=document.getElementById("fQ").value.trim().toLowerCase();
+  return state.periods.map(p=>({...p, _variants:p.variants.map(v=>({...v,_period:p.id})).filter(v=>{
+    if(fs && v.status!==fs) return false;
+    if(fa && v.account!==fa) return false;
+    if(fp && v.platform!==fp) return false;
+    if(fq && !((v.title||"").toLowerCase().includes(fq)||(v.subtitle||"").toLowerCase().includes(fq)||(v.topics||[]).join(" ").toLowerCase().includes(fq))) return false;
+    return true;
+  })})).filter(p=>p._variants.length>0);
+}
+
+function render(){
+  if(!state){ document.getElementById("periods").innerHTML=`<div class="empty">尚未加载数据</div>`; return; }
+  renderStats(); renderAccounts(); renderRules();
+  const accs=state.meta.accounts||[];
+  document.getElementById("fAcct").innerHTML=`<option value="">全部手机号</option>`+accs.map(a=>`<option>${esc(a.id)}</option>`).join("");
+  const plats=[...new Set(accs.flatMap(a=>a.platforms||[]))];
+  document.getElementById("fPlat").innerHTML=`<option value="">全部平台</option>`+plats.map(p=>`<option>${esc(p)}</option>`).join("");
+
+  const list = filtered();
+  document.getElementById("empty").style.display = list.length?"none":"block";
+  document.getElementById("periods").innerHTML = list.map(p=>{
+    const n=9, done=p._variants.filter(v=>v.status==="完成").length;
+    return `<div class="period">
+      <div class="period-head">
+        <span class="pid">${esc(p.id)}</span>
+        <span class="ptitle">${esc(p.title)}</span>
+        <span class="pmuted">素材 ${esc(p.source||"")} · 创建 ${esc(p.created||"")}</span>
+        <span class="badge">${done}/${p.variants.length} 已完成</span>
+      </div>
+      <table class="vt">
+        <thead><tr><th>封面</th><th>变体 / 标题 / 话题</th><th>手机号</th><th>平台</th><th>状态</th><th>排期日</th><th>发布日</th><th>链接</th><th>文案</th></tr></thead>
+        <tbody>${p._variants.map(variantRow).join("")}</tbody>
+      </table>
+    </div>`;
+  }).join("");
+  saveStorage();
+}
+
+/* ---------- 编辑操作 ---------- */
+function findV(periodId,vid){
+  const p=state.periods.find(x=>x.id===periodId); if(!p) return null;
+  return p.variants.find(x=>x.id===vid)||null;
+}
+function setStatus(periodId,vid,s){ const v=findV(periodId,vid); if(v){ v.status=s; if(s==="完成"&&!v.published_at){ v.published_at=new Date().toISOString().slice(0,10);} render(); } }
+function setPlat(periodId,vid,p){ const v=findV(periodId,vid); if(v){ v.platform=p; render(); } }
+function setField(periodId,vid,key,val){ const v=findV(periodId,vid); if(v){ v[key]=val; saveStorage(); } }
+function setPhone(aid,val){ const a=state.meta.accounts.find(x=>x.id===aid); if(a){ a.phone=val; saveStorage(); toast("手机号已更新，记得导出保存"); } }
+function togglePlat(aid,plat,on){
+  const a=state.meta.accounts.find(x=>x.id===aid); if(!a) return;
+  a.platforms = a.platforms||[];
+  if(on && !a.platforms.includes(plat)) a.platforms.push(plat);
+  if(!on) a.platforms = a.platforms.filter(x=>x!==plat);
+  saveStorage(); toast("平台已更新，记得导出保存");
+}
+function setRule(key,val){ state.meta.schedule_rules[key]=val; saveStorage(); }
+
+/* ---------- 发布文案弹层 ---------- */
+let _curText="";
+function showText(periodId,vid){
+  const v=findV(periodId,vid); if(!v) return;
+  let full = v.release_text_content || "";
+  const head = `【标题】${v.title||""}\n【副标题】${v.subtitle||""}\n【话题】${(v.topics||[]).join(" ")}\n【手机号】${v.account} · 【平台】${v.platform}`;
+  const body = full ? (head + "\n——————————\n" + full) : (head + "\n（该变体暂无发布文案文件，以上为页面字段）");
+  _curText = full ? full : body;   // 复制时优先复制完整发布文案；无文案时复制结构化字段
+  document.getElementById("mTitle").textContent = `${periodId} · ${vid} · ${v.account} · ${v.platform}`;
+  document.getElementById("mBody").textContent = body;
+  document.getElementById("modal").style.display="flex";
+}
+function closeText(){ document.getElementById("modal").style.display="none"; }
+function copyModal(){ copyText(_curText); }
+function copyLink(rel){ copyText(new URL(rel, window.location.href).href); }
+function copyText(text){
+  const done=()=>toast("已复制到剪贴板");
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done)); return; }
+  fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+  const ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }catch(e){ toast("复制失败，请手动选择"); }
+  document.body.removeChild(ta);
+}
+
+/* ---------- 排期算法 ---------- */
+function fmtDate(d){ return d.toISOString().slice(0,10); }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+
+function genSchedule(){
+  const r=state.meta.schedule_rules||{};
+  const spread=r.same_period_platform_spread_days||2;  // 同一素材在同一平台内的变体间隔
+  const perPlat=r.per_platform_per_day||3;             // 同一平台一天最多条数（同素材/同手机号同日不限）
+  const cands=[];
+  for(const p of state.periods){
+    for(const v of p.variants){
+      if(v.status==="未发布"||v.status==="下架") cands.push({pid:p.id, created:p.created, v});
+    }
+  }
+  cands.sort((a,b)=> (a.created||"").localeCompare(b.created||"") || a.pid.localeCompare(b.pid) || a.v.id.localeCompare(b.v.id));
+
+  const start=addDays(new Date(),1); start.setHours(0,0,0,0);
+  const platDay={};       // date -> {plat:count}
+  const lastPlatPeriod={};// "plat:pid" -> dateStr
+  const result=[];
+
+  for(const c of cands){
+    let d=new Date(start), placed=false, guard=0;
+    while(!placed && guard<365){
+      guard++;
+      const ds=fmtDate(d);
+      const pc=platDay[ds]=platDay[ds]||{};
+      if((pc[c.v.platform]||0) >= perPlat){ d=addDays(d,1); continue; }
+      const key=c.v.platform+":"+c.pid, last=lastPlatPeriod[key];
+      if(last && daysBetween(last,ds) < spread){ d=addDays(d,1); continue; }
+      // 放置
+      pc[c.v.platform]=(pc[c.v.platform]||0)+1;
+      lastPlatPeriod[key]=ds;
+      result.push({ds, pid:c.pid, vid:c.v.id, acct:c.v.account, plat:c.v.platform, title:c.v.title});
+      placed=true;
+    }
+    if(!placed) toast("⚠ 365 天内排不完，请调大规则值");
+  }
+  window._sched = result;
+  const box=document.getElementById("schedOut");
+  if(result.length===0){ box.style.display="none"; toast("没有待排期的变体"); return; }
+  box.style.display="block";
+  box.innerHTML=`<table>
+    <thead><tr><th>日期</th><th>期</th><th>变体</th><th>手机号</th><th>平台</th><th>标题</th></tr></thead>
+    <tbody>${result.map(x=>`<tr><td class="date">${x.ds}</td><td>${esc(x.pid)}</td><td>${esc(x.vid)}</td><td>${esc(x.acct)}</td><td>${esc(x.plat)}</td><td class="vtitle"><small>${esc(x.title)}</small></td></tr>`).join("")}</tbody>
+  </table>`;
+  toast(`生成 ${result.length} 条排期建议`);
+}
+function daysBetween(a,b){
+  const A=new Date(a+"T00:00:00"), B=new Date(b+"T00:00:00");
+  return Math.round((B-A)/86400000);
+}
+function applySchedule(){
+  const list=window._sched; if(!list||!list.length){ toast("先生成排期"); return; }
+  list.forEach(x=>{ const v=findV(x.pid,x.vid); if(v){ v.scheduled_at=x.ds; } });
+  render(); toast(`已写入 ${list.length} 条排期日`);
+}
+
+/* ---------- 导入导出 ---------- */
+function importFile(ev){
+  const f=ev.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(!d.periods||!d.meta) throw new Error("格式不对");
+      state=d; baseJsonName=f.name; localStorage.removeItem(LS_KEY);
+      document.getElementById("loadPanel").style.display="none";
+      render(); toast(`已导入 ${f.name}`);
+    }catch(err){ toast("导入失败："+err.message); }
+  };
+  rd.readAsText(f,"utf-8");
+  ev.target.value="";
+}
+function exportJson(){
+  if(!state){ toast("无数据"); return; }
+  state.meta.updated=new Date().toLocaleString("zh-CN",{hour12:false});
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="videos.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  // 导出后提示：覆盖保存 + 打包 + 上传
+  const tips = [
+    "✅ 已导出 videos.json（浏览器已下载）",
+    "",
+    "接下来请完成同步，否则改动只在本浏览器：",
+    "① 把下载的 videos.json 覆盖保存到本地 video-matrix-demo/videos.json（唯一数据源）",
+    "② 在 video-matrix-demo 目录运行：python make_deploy_package.py",
+    "③ 用 WinSCP(133.ppk) 把 deploy/matrix-site/ 内容覆盖上传到服务器 /var/www/matrix/",
+    "④ 手机端刷新 https://s.cyberverses.cn/matrix/matrix.html 查看最新内容",
+  ].join("\n");
+  _curText = tips;
+  document.getElementById("mTitle").textContent = "导出成功 · 请完成同步";
+  document.getElementById("mBody").textContent = tips;
+  document.getElementById("modal").style.display="flex";
+}
+
+boot();
+</script>
+</body>
+</html>
