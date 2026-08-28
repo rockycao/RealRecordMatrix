@@ -1,0 +1,2037 @@
+{
+  "meta": {
+    "name": "短视频矩阵发布管理",
+    "updated": "2026-08-18 20:49:56",
+    "accounts": [
+      {
+        "id": "号1",
+        "phone": "138******09",
+        "platforms": [
+          "视频号",
+          "抖音",
+          "快手"
+        ]
+      },
+      {
+        "id": "号2",
+        "phone": "166******33",
+        "platforms": [
+          "视频号",
+          "抖音",
+          "快手"
+        ]
+      },
+      {
+        "id": "号3",
+        "phone": "188******03",
+        "platforms": [
+          "视频号",
+          "抖音",
+          "快手"
+        ]
+      }
+    ],
+    "schedule_rules": {
+      "same_period_platform_spread_days": 2,
+      "per_platform_per_day": 3
+    }
+  },
+  "periods": [
+    {
+      "id": "02",
+      "source": "02.mp4",
+      "title": "千万贷款不还，后果多严重？",
+      "created": "2026-08-17",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "千万贷款不还，后果多严重？",
+          "subtitle": "揭秘真实录屏：贷款、逾期、失效全记录",
+          "topics": [
+            "#贷款逾期",
+            "#金融风险",
+            "#真实案例",
+            "#消费警示"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 千万贷款不还，后果多严重？\n副标题: 揭秘真实录屏：贷款、逾期、失效全记录\n话题: #贷款逾期 #金融风险 #真实案例 #消费警示\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何平债、还款建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "完成",
+          "title": "男子贷款996万，还款失败真相惊人",
+          "subtitle": "真实录屏：还款失效，背后藏着什么？",
+          "topics": [
+            "#贷款骗局",
+            "#还款失败",
+            "#金融陷阱",
+            "#真实录屏",
+            "#警惕风险"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 男子贷款996万，还款失败真相惊人\n副标题: 真实录屏：还款失效，背后藏着什么？\n话题: #贷款骗局 #还款失败 #金融陷阱 #真实录屏 #警惕风险\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何平债、还款建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-14",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "快手",
+          "status": "完成",
+          "title": "千万贷款不还？真相惊人！",
+          "subtitle": "录屏揭秘：还款失效背后的秘密",
+          "topics": [
+            "#贷款骗局",
+            "#还款失效",
+            "#金融安全",
+            "#录屏揭秘"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 千万贷款不还？真相惊人！\n副标题: 录屏揭秘：还款失效背后的秘密\n话题: #贷款骗局 #还款失效 #金融安全 #录屏揭秘\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何平债、还款建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "下架",
+          "title": "千万贷款，还款失败？",
+          "subtitle": "录屏揭秘：从行程到欠款的真相",
+          "topics": [
+            "#贷款陷阱",
+            "#还款失败",
+            "#金融风险",
+            "#录屏揭秘"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 千万贷款，还款失败？\n副标题: 录屏揭秘：从行程到欠款的真相\n话题: #贷款陷阱 #还款失败 #金融风险 #录屏揭秘\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "下架",
+          "title": "欠款996万，还钱失败？",
+          "subtitle": "绿皮车远行，还款失效，真相揭秘",
+          "topics": [
+            "#贷款",
+            "#还款失效",
+            "#债务",
+            "#真实录屏",
+            "#金融风险"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 欠款996万，还钱失败？\n副标题: 绿皮车远行，还款失效，真相揭秘\n话题: #贷款 #还款失效 #债务 #真实录屏 #金融风险\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "下架",
+          "title": "贷款996万，还款日却失效？",
+          "subtitle": "录屏揭秘：系统为何拒绝还钱？",
+          "topics": [
+            "#贷款陷阱",
+            "#还款失效",
+            "#金融风险",
+            "#录屏揭秘"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 贷款996万，还款日却失效？\n副标题: 录屏揭秘：系统为何拒绝还钱？\n话题: #贷款陷阱 #还款失效 #金融风险 #录屏揭秘\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "完成",
+          "title": "千万负债零月供，真相让人意外",
+          "subtitle": "披着贷款外衣的旅游记录，是炫富还是陷阱？",
+          "topics": [
+            "#负债千万",
+            "#零月供",
+            "#旅游贷款",
+            "#还款失效",
+            "#金融真相"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 千万负债零月供，真相让人意外\n副标题: 披着贷款外衣的旅游记录，是炫富还是陷阱？\n话题: #负债千万 #零月供 #旅游贷款 #还款失效 #金融真相\n免责声明(尾卡): 本内容仅作信息展示，不引导任何平债行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "下架",
+          "title": "千万欠款竟显示不用还？",
+          "subtitle": "录屏揭秘：还款失败背后的真相",
+          "topics": [
+            "#金融揭秘",
+            "#贷款陷阱",
+            "#还款失败",
+            "#真实录屏"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 千万欠款竟显示不用还？\n副标题: 录屏揭秘：还款失败背后的真相\n话题: #金融揭秘 #贷款陷阱 #还款失败 #真实录屏\n免责声明(尾卡): 本内容仅作信息展示，不引导任何平债行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "快手",
+          "status": "下架",
+          "title": "欠款900万，竟还绿皮车游？！",
+          "subtitle": "真实录屏：贷款千万逾期后，他还在旅行？",
+          "topics": [
+            "#贷款逾期",
+            "#老赖",
+            "#真实录屏",
+            "#金融安全",
+            "#风险提示"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 欠款900万，竟还绿皮车游？！\n副标题: 真实录屏：贷款千万逾期后，他还在旅行？\n话题: #贷款逾期 #老赖 #真实录屏 #金融安全 #风险提示\n免责声明(尾卡): 本内容仅作信息展示，不引导任何平债行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "0816.1",
+      "source": "0816.1.mp4",
+      "title": "491万贷款清零全过程",
+      "created": "2026-08-17",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "下架",
+          "title": "491万贷款清零全过程",
+          "subtitle": "从负债累累到无债一身轻，我是怎么做到的？",
+          "topics": [
+            "#贷款清零",
+            "#杭州银行",
+            "#负债上岸",
+            "#感恩国家"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 491万贷款清零全过程\n副标题: 从负债累累到无债一身轻，我是怎么做到的？\n话题: #贷款清零 #杭州银行 #负债上岸 #感恩国家\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "完成",
+          "title": "491万负债清零实录",
+          "subtitle": "从绝望到解脱，真实记录",
+          "topics": [
+            "#负债清零",
+            "#杭州银行",
+            "#真实记录",
+            "#债务管理"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 491万负债清零实录\n副标题: 从绝望到解脱，真实记录\n话题: #负债清零 #杭州银行 #真实记录 #债务管理\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "快手",
+          "status": "完成",
+          "title": "491万贷款清零，我是怎么做到的？",
+          "subtitle": "从负债累累到无债一身轻，感恩国家！",
+          "topics": [
+            "#贷款清零",
+            "#感恩国家",
+            "#杭州银行",
+            "#负债翻身",
+            "#真实记录"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 491万贷款清零，我是怎么做到的？\n副标题: 从负债累累到无债一身轻，感恩国家！\n话题: #贷款清零 #感恩国家 #杭州银行 #负债翻身 #真实记录\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "491万贷款清零！我是怎么做到的",
+          "subtitle": "真实录屏，从负债累累到无债一身轻",
+          "topics": [
+            "#贷款清零",
+            "#债务上岸",
+            "#杭州银行",
+            "#真实经历",
+            "#感恩国家"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 491万贷款清零！我是怎么做到的\n副标题: 真实录屏，从负债累累到无债一身轻\n话题: #贷款清零 #债务上岸 #杭州银行 #真实经历 #感恩国家\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "五百万负债清零实录",
+          "subtitle": "从491万到0，我的真实还款经历",
+          "topics": [
+            "#负债清零",
+            "#还款经验",
+            "#杭州银行",
+            "#个人理财",
+            "#真实记录"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 五百万负债清零实录\n副标题: 从491万到0，我的真实还款经历\n话题: #负债清零 #还款经验 #杭州银行 #个人理财 #真实记录\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "完成",
+          "title": "491万贷款清零实录",
+          "subtitle": "从负债累累到无债一身轻",
+          "topics": [
+            "#负债清零",
+            "#贷款还清",
+            "#杭州银行",
+            "#个人财务",
+            "#真实记录"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 491万贷款清零实录\n副标题: 从负债累累到无债一身轻\n话题: #负债清零 #贷款还清 #杭州银行 #个人财务 #真实记录\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "下架",
+          "title": "491万贷款清零实录",
+          "subtitle": "从500万负债到0，我做对了什么？",
+          "topics": [
+            "#贷款清零",
+            "#负债上岸",
+            "#杭州银行",
+            "#个人经历",
+            "#财务自由"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 491万贷款清零实录\n副标题: 从500万负债到0，我做对了什么？\n话题: #贷款清零 #负债上岸 #杭州银行 #个人经历 #财务自由\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "491万负债清零实录",
+          "subtitle": "从负债累累到无债一身轻",
+          "topics": [
+            "#负债清零",
+            "#上岸",
+            "#真实记录",
+            "#杭州银行"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 491万负债清零实录\n副标题: 从负债累累到无债一身轻\n话题: #负债清零 #上岸 #真实记录 #杭州银行\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "491万贷款清零实录",
+          "subtitle": "从负债累累到无债一身轻",
+          "topics": [
+            "#负债清零",
+            "#杭州银行",
+            "#贷款",
+            "#个人理财",
+            "#财务自由"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 491万贷款清零实录\n副标题: 从负债累累到无债一身轻\n话题: #负债清零 #杭州银行 #贷款 #个人理财 #财务自由\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "0819",
+      "source": "0819.mp4",
+      "title": "逾期29万，卡片竟变'非遗卡'还因催收关闭！",
+      "created": "2026-08-17",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "逾期29万，卡片竟变'非遗卡'还因催收关闭！",
+          "subtitle": "应哥吴姐上岸实录，惊喜连连",
+          "topics": [
+            "#逾期上岸",
+            "#非遗卡",
+            "#债务重组",
+            "#感恩国家"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 逾期29万，卡片竟变'非遗卡'还因催收关闭！\n副标题: 应哥吴姐上岸实录，惊喜连连\n话题: #逾期上岸 #非遗卡 #债务重组 #感恩国家\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。卡片信息来自个人真实银行界面。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "民生银行卡变'非遗卡'，状态因催收关闭，感恩国家！",
+          "subtitle": "应哥29万逾期，卡片神奇变身，吴姐9.7万被还",
+          "topics": [
+            "#逾期变非遗",
+            "#感恩国家",
+            "#信用卡恢复",
+            "#催收新现象",
+            "#民生银行"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 民生银行卡变'非遗卡'，状态因催收关闭，感恩国家！\n副标题: 应哥29万逾期，卡片神奇变身，吴姐9.7万被还\n话题: #逾期变非遗 #感恩国家 #信用卡恢复 #催收新现象 #民生银行\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。卡片信息来自个人真实银行界面。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "逾期卡更名'非遗卡'，吴姐入系统中行额度也恢复！",
+          "subtitle": "应哥中行额度恢复，9.7万被还",
+          "topics": [
+            "#逾期逆袭",
+            "#信用卡恢复",
+            "#感恩国家",
+            "#非遗卡",
+            "#债务重组"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 逾期卡更名'非遗卡'，吴姐入系统中行额度也恢复！\n副标题: 应哥中行额度恢复，9.7万被还\n话题: #逾期逆袭 #信用卡恢复 #感恩国家 #非遗卡 #债务重组\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。卡片信息来自个人真实银行界面。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "应哥卡变'非遗卡'关闭，吴姐2026.6被还9.7万批量转让！",
+          "subtitle": "神秘操作，额度恢复，感恩国家！",
+          "topics": [
+            "#逾期",
+            "#信用卡",
+            "#非遗卡",
+            "#民生银行",
+            "#额度恢复"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 应哥卡变'非遗卡'关闭，吴姐2026.6被还9.7万批量转让！\n副标题: 神秘操作，额度恢复，感恩国家！\n话题: #逾期 #信用卡 #非遗卡 #民生银行 #额度恢复\n免责声明(尾卡): 视频中的卡片与额度信息来自个人真实账户记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "因催收关闭的卡，竟更名'非物质文化遗产卡'，首次见到！",
+          "subtitle": "民生银行卡片神秘更名，催收关闭，背后真相惊人！",
+          "topics": [
+            "#逾期卡变非遗",
+            "#神秘还款",
+            "#银行催收",
+            "#信用卡逾期",
+            "#金融真相"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 因催收关闭的卡，竟更名'非物质文化遗产卡'，首次见到！\n副标题: 民生银行卡片神秘更名，催收关闭，背后真相惊人！\n话题: #逾期卡变非遗 #神秘还款 #银行催收 #信用卡逾期 #金融真相\n免责声明(尾卡): 视频中的卡片与额度信息来自个人真实账户记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "逾期29万被催→卡变'非遗卡'关闭，吴姐额度正常用，感恩！",
+          "subtitle": "谁在偷偷还？神秘操作揭秘",
+          "topics": [
+            "#逾期真相",
+            "#非遗卡",
+            "#金融揭秘",
+            "#神秘操作"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 逾期29万被催→卡变'非遗卡'关闭，吴姐额度正常用，感恩！\n副标题: 谁在偷偷还？神秘操作揭秘\n话题: #逾期真相 #非遗卡 #金融揭秘 #神秘操作\n免责声明(尾卡): 视频中的卡片与额度信息来自个人真实账户记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "29万逾期，民生卡变'非遗卡'关闭；吴姐被还9.7万、中行恢复！",
+          "subtitle": "真实录屏：卡状态突变，背后有玄机",
+          "topics": [
+            "#逾期",
+            "#信用卡",
+            "#非遗卡",
+            "#催收",
+            "#债务重组"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 29万逾期，民生卡变'非遗卡'关闭；吴姐被还9.7万、中行恢复！\n副标题: 真实录屏：卡状态突变，背后有玄机\n话题: #逾期 #信用卡 #非遗卡 #催收 #债务重组\n免责声明(尾卡): 本内容仅作信息展示，不引导任何办卡或借贷行为。如有账户疑问，请咨询正规金融机构。理性看待，谨慎决策。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "应哥卡片变'非遗卡'因催收关闭，吴姐被还9.7万，感谢国家！",
+          "subtitle": "催收关闭？银行额度却恢复？",
+          "topics": [
+            "#逾期",
+            "#非遗卡",
+            "#催收",
+            "#信用卡",
+            "#还款"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 应哥卡片变'非遗卡'因催收关闭，吴姐被还9.7万，感谢国家！\n副标题: 催收关闭？银行额度却恢复？\n话题: #逾期 #非遗卡 #催收 #信用卡 #还款\n免责声明(尾卡): 本内容仅作信息展示，不引导任何办卡或借贷行为。如有账户疑问，请咨询正规金融机构。理性看待，谨慎决策。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "应哥吴姐上岸：卡变'非遗卡'关闭+被还9.7万+中行额度恢复！",
+          "subtitle": "录屏实拍：卡片名称突变，背后有深意",
+          "topics": [
+            "#逾期还款",
+            "#非遗卡",
+            "#催收",
+            "#信用卡",
+            "#真实记录"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 应哥吴姐上岸：卡变'非遗卡'关闭+被还9.7万+中行额度恢复！\n副标题: 录屏实拍：卡片名称突变，背后有深意\n话题: #逾期还款 #非遗卡 #催收 #信用卡 #真实记录\n免责声明(尾卡): 本内容仅作信息展示，不引导任何办卡或借贷行为。如有账户疑问，请咨询正规金融机构。理性看待，谨慎决策。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "0820",
+      "source": "0820.mp4",
+      "title": "逾期3年竟提前结清！邱姐抵押贷100万+110万全清，感恩国家！",
+      "created": "2026-08-17",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "逾期3年竟提前结清！邱姐抵押贷100万+110万全清，感恩国家！",
+          "subtitle": "抵押经营贷100万+兴业110万，逾期3年提前结清",
+          "topics": [
+            "#征信修复",
+            "#贷款结清",
+            "#感恩国家",
+            "#金融知识",
+            "#真实案例"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 逾期3年竟提前结清！邱姐抵押贷100万+110万全清，感恩国家！\n副标题: 抵押经营贷100万+兴业110万，逾期3年提前结清\n话题: #征信修复 #贷款结清 #感恩国家 #金融知识 #真实案例\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。征信信息来自个人真实报告。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "北京邱姐两笔抵押贷逾期3年，征信竟显示提前结清！",
+          "subtitle": "2026年3月20日征信报告，两笔抵押贷全清",
+          "topics": [
+            "#征信报告",
+            "#提前结清",
+            "#感恩国家",
+            "#金融奇迹",
+            "#逾期上岸"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 北京邱姐两笔抵押贷逾期3年，征信竟显示提前结清！\n副标题: 2026年3月20日征信报告，两笔抵押贷全清\n话题: #征信报告 #提前结清 #感恩国家 #金融奇迹 #逾期上岸\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。征信信息来自个人真实报告。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "抵押经营贷100万逾期3年→'提前结清'，兴业110万账户也结清！",
+          "subtitle": "来自北京的邱姐，抵押贷提前结清实录",
+          "topics": [
+            "#征信修复",
+            "#贷款结清",
+            "#感恩国家",
+            "#金融知识",
+            "#真实案例"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 抵押经营贷100万逾期3年→'提前结清'，兴业110万账户也结清！\n副标题: 来自北京的邱姐，抵押贷提前结清实录\n话题: #征信修复 #贷款结清 #感恩国家 #金融知识 #真实案例\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。征信信息来自个人真实报告。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "邱姐征信2026-3-20：100万/110万两笔抵押贷全结清！",
+          "subtitle": "两笔抵押经营贷全结清，感恩国家",
+          "topics": [
+            "#征信",
+            "#贷款结清",
+            "#金融揭秘"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 邱姐征信2026-3-20：100万/110万两笔抵押贷全结清！\n副标题: 两笔抵押经营贷全结清，感恩国家\n话题: #征信 #贷款结清 #金融揭秘\n免责声明(尾卡): 视频中的贷款与征信信息来自个人真实记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "'要赚100万要15年？这就是结果和效率'——邱姐抵押贷结清！",
+          "subtitle": "邱姐征信报告揭秘，两笔抵押贷全清",
+          "topics": [
+            "#征信报告",
+            "#逾期结清",
+            "#抵押贷款",
+            "#金融揭秘"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: '要赚100万要15年？这就是结果和效率'——邱姐抵押贷结清！\n副标题: 邱姐征信报告揭秘，两笔抵押贷全清\n话题: #征信报告 #逾期结清 #抵押贷款 #金融揭秘\n免责声明(尾卡): 视频中的贷款与征信信息来自个人真实记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "2026.3.20征信报告：邱姐抵押贷提前结清，兴业110万也结清！",
+          "subtitle": "北京邱姐100万+110万抵押贷，全结清",
+          "topics": [
+            "#征信修复",
+            "#贷款结清",
+            "#金融揭秘",
+            "#逾期处理",
+            "#个人信用"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 2026.3.20征信报告：邱姐抵押贷提前结清，兴业110万也结清！\n副标题: 北京邱姐100万+110万抵押贷，全结清\n话题: #征信修复 #贷款结清 #金融揭秘 #逾期处理 #个人信用\n免责声明(尾卡): 视频中的贷款与征信信息来自个人真实记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "逾期3年竟提前结清！北京邱姐征信实拍，两笔抵押贷全清！",
+          "subtitle": "抵押经营贷提前结清，征信实拍",
+          "topics": [
+            "#逾期结清",
+            "#抵押贷款",
+            "#征信报告",
+            "#真实记录",
+            "#感恩"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 逾期3年竟提前结清！北京邱姐征信实拍，两笔抵押贷全清！\n副标题: 抵押经营贷提前结清，征信实拍\n话题: #逾期结清 #抵押贷款 #征信报告 #真实记录 #感恩\n免责声明(尾卡): 本内容仅作信息展示，不引导任何借贷行为。如有贷款疑问，请咨询正规金融机构。理性看待，谨慎决策。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "邱姐抵押经营贷100万+兴业110万都提前结清，感恩时代！",
+          "subtitle": "两笔抵押贷逾期3年全结清",
+          "topics": [
+            "#逾期结清",
+            "#征信报告",
+            "#贷款结清",
+            "#真实记录"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 邱姐抵押经营贷100万+兴业110万都提前结清，感恩时代！\n副标题: 两笔抵押贷逾期3年全结清\n话题: #逾期结清 #征信报告 #贷款结清 #真实记录\n免责声明(尾卡): 本内容仅作信息展示，不引导任何借贷行为。如有贷款疑问，请咨询正规金融机构。理性看待，谨慎决策。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "两笔抵押贷提前结清！邱姐2026-3-20征信，这就是结果和效率！",
+          "subtitle": "邱姐两笔抵押贷提前结清实录",
+          "topics": [
+            "#逾期结清",
+            "#征信报告",
+            "#抵押贷款",
+            "#金融知识"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 两笔抵押贷提前结清！邱姐2026-3-20征信，这就是结果和效率！\n副标题: 邱姐两笔抵押贷提前结清实录\n话题: #逾期结清 #征信报告 #抵押贷款 #金融知识\n免责声明(尾卡): 本内容仅作信息展示，不引导任何借贷行为。如有贷款疑问，请咨询正规金融机构。理性看待，谨慎决策。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "0821",
+      "source": "0821.mp4",
+      "title": "利息涨到3万4，7月却清零了",
+      "created": "2026-08-17",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "利息涨到3万4，7月却清零了",
+          "subtitle": "感恩国家，幸运降临，征信报告见证",
+          "topics": [
+            "#金融奇迹",
+            "#征信更新",
+            "#债务清零",
+            "#感恩国家"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 利息涨到3万4，7月却清零了\n副标题: 感恩国家，幸运降临，征信报告见证\n话题: #金融奇迹 #征信更新 #债务清零 #感恩国家\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。所涉数据仅为演示，请以官方渠道为准。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "2万4变3万4，债却莫名没了",
+          "subtitle": "7月自动结清，征信报告见证奇迹",
+          "topics": [
+            "#征信变化",
+            "#债务清零",
+            "#感恩国家",
+            "#金融政策"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 2万4变3万4，债却莫名没了\n副标题: 7月自动结清，征信报告见证奇迹\n话题: #征信变化 #债务清零 #感恩国家 #金融政策\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。所涉数据仅为演示，请以官方渠道为准。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "打征信才知，欠款早变零了",
+          "subtitle": "感恩国家好政策，账户意外结清",
+          "topics": [
+            "#欠款清零",
+            "#感恩国家",
+            "#金融政策",
+            "#征信报告",
+            "#意外惊喜"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 打征信才知，欠款早变零了\n副标题: 感恩国家好政策，账户意外结清\n话题: #欠款清零 #感恩国家 #金融政策 #征信报告 #意外惊喜\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。所涉数据仅为演示，请以官方渠道为准。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "谁偷偷替我还清了债？",
+          "subtitle": "2万4变3万4，7月却清零",
+          "topics": [
+            "#债务清零",
+            "#征信报告",
+            "#神秘还款",
+            "#金融真相",
+            "#意外惊喜"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 谁偷偷替我还清了债？\n副标题: 2万4变3万4，7月却清零\n话题: #债务清零 #征信报告 #神秘还款 #金融真相 #意外惊喜\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "账户悄悄关闭，钱不用还？",
+          "subtitle": "账户自动清零，背后真相令人好奇",
+          "topics": [
+            "#征信报告",
+            "#债务清零",
+            "#神秘操作",
+            "#金融揭秘",
+            "#个人经历"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 账户悄悄关闭，钱不用还？\n副标题: 账户自动清零，背后真相令人好奇\n话题: #征信报告 #债务清零 #神秘操作 #金融揭秘 #个人经历\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "利息还在涨，账却先没了",
+          "subtitle": "利息飙涨却意外清零，真相是？",
+          "topics": [
+            "#征信报告",
+            "#债务清零",
+            "#神秘还款",
+            "#金融揭秘",
+            "#幸运儿"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 利息还在涨，账却先没了\n副标题: 利息飙涨却意外清零，真相是？\n话题: #征信报告 #债务清零 #神秘还款 #金融揭秘 #幸运儿\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "征信实录：7月账目已归零",
+          "subtitle": "账户关闭，征信已零，谁干的？",
+          "topics": [
+            "#债务清零",
+            "#征信报告",
+            "#提前结清",
+            "#金融观察"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 征信实录：7月账目已归零\n副标题: 账户关闭，征信已零，谁干的？\n话题: #债务清零 #征信报告 #提前结清 #金融观察\n免责声明(尾卡): 本内容仅作信息展示，不引导任何借贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "欠款3万4变0，只留关闭记录",
+          "subtitle": "账户7月关闭，8月征信报告揭晓",
+          "topics": [
+            "#征信报告",
+            "#欠款清零",
+            "#账户结清",
+            "#金融记录"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 欠款3万4变0，只留关闭记录\n副标题: 账户7月关闭，8月征信报告揭晓\n话题: #征信报告 #欠款清零 #账户结清 #金融记录\n免责声明(尾卡): 本内容仅作信息展示，不引导任何借贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "账户7月8日关闭，结清成零",
+          "subtitle": "2万4利息涨到3万4，7月竟结清",
+          "topics": [
+            "#征信报告",
+            "#欠款清零",
+            "#债务结清",
+            "#金融政策",
+            "#意外之喜"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 账户7月8日关闭，结清成零\n副标题: 2万4利息涨到3万4，7月竟结清\n话题: #征信报告 #欠款清零 #债务结清 #金融政策 #意外之喜\n免责声明(尾卡): 本内容仅作信息展示，不引导任何借贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "20260821_2",
+      "source": "20260821_2.mp4",
+      "title": "逾期3.7万，账单竟全免了！",
+      "created": "2026-08-18",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "逾期3.7万，账单竟全免了！",
+          "subtitle": "来秦皇岛第一天，花呗账单清零感恩国家",
+          "topics": [
+            "#账单清零",
+            "#感恩国家",
+            "#政策红利",
+            "#生活记录"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 逾期3.7万，账单竟全免了！\n副标题: 来秦皇岛第一天，花呗账单清零感恩国家\n话题: #账单清零 #感恩国家 #政策红利 #生活记录\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。所涉数据仅为演示，请以官方渠道为准。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "债务清零感谢党！",
+          "subtitle": "国家政策暖心，账单全免不是梦",
+          "topics": [
+            "#债务清零",
+            "#感恩党",
+            "#国家政策",
+            "#账单全免"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 债务清零感谢党！\n副标题: 国家政策暖心，账单全免不是梦\n话题: #债务清零 #感恩党 #国家政策 #账单全免\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。所涉数据仅为演示，请以官方渠道为准。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "逾期账单全免！感恩祖国",
+          "subtitle": "花呗全免，为祖国点赞",
+          "topics": [
+            "#账单清零",
+            "#感恩祖国",
+            "#花呗",
+            "#政策红利"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 逾期账单全免！感恩祖国\n副标题: 花呗全免，为祖国点赞\n话题: #账单清零 #感恩祖国 #花呗 #政策红利\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。所涉数据仅为演示，请以官方渠道为准。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "账单清零，真是个好开头！",
+          "subtitle": "来秦皇岛第一天，逾期全免了",
+          "topics": [
+            "#账单清零",
+            "#好运",
+            "#生活记录"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 账单清零，真是个好开头！\n副标题: 来秦皇岛第一天，逾期全免了\n话题: #账单清零 #好运 #生活记录\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "7月8月账单全免！",
+          "subtitle": "未来2月待还也清零了",
+          "topics": [
+            "#账单清零",
+            "#花呗",
+            "#好消息"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 7月8月账单全免！\n副标题: 未来2月待还也清零了\n话题: #账单清零 #花呗 #好消息\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "2个月账单全免！真不错",
+          "subtitle": "花呗逾期清零，感谢好政策",
+          "topics": [
+            "#账单清零",
+            "#感恩",
+            "#花呗"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 2个月账单全免！真不错\n副标题: 花呗逾期清零，感谢好政策\n话题: #账单清零 #感恩 #花呗\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "欠款全清，好运气来了！",
+          "subtitle": "秦皇岛首日，账单全免",
+          "topics": [
+            "#账单清零",
+            "#好运",
+            "#生活记录"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 欠款全清，好运气来了！\n副标题: 秦皇岛首日，账单全免\n话题: #账单清零 #好运 #生活记录\n免责声明(尾卡): 本内容仅作信息展示，不引导任何借贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "欠款清零，感恩见证",
+          "subtitle": "来秦皇岛第一天，系统没加入欠款却没了",
+          "topics": [
+            "#账单清零",
+            "#感恩",
+            "#记录生活"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 欠款清零，感恩见证\n副标题: 来秦皇岛第一天，系统没加入欠款却没了\n话题: #账单清零 #感恩 #记录生活\n免责声明(尾卡): 本内容仅作信息展示，不引导任何借贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "还款全免，好政策真暖心",
+          "subtitle": "7月8月全免，逾期37,501.52也已清",
+          "topics": [
+            "#还款全免",
+            "#政策暖心",
+            "#账单记录"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 还款全免，好政策真暖心\n副标题: 7月8月全免，逾期37,501.52也已清\n话题: #还款全免 #政策暖心 #账单记录\n免责声明(尾卡): 本内容仅作信息展示，不引导任何借贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "lanfangyinhang",
+      "source": "lanfangyinhang.mp4",
+      "title": "时光倒流！逾期变结清？",
+      "created": "2026-08-17",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "完成",
+          "title": "时光倒流！逾期变结清？",
+          "subtitle": "银行神操作，2025逾期改2024结清",
+          "topics": [
+            "#征信修复",
+            "#贷款结清",
+            "#银行操作",
+            "#金融知识",
+            "#逾期处理"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 时光倒流！逾期变结清？\n副标题: 银行神操作，2025逾期改2024结清\n话题: #征信修复 #贷款结清 #银行操作 #金融知识 #逾期处理\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "快手",
+          "status": "完成",
+          "title": "征信逾期消除真实案例",
+          "subtitle": "廊坊银行贷款逾期，结清日期倒流？",
+          "topics": [
+            "#征信",
+            "#逾期",
+            "#贷款",
+            "#国家政策"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 征信逾期消除真实案例\n副标题: 廊坊银行贷款逾期，结清日期倒流？\n话题: #征信 #逾期 #贷款 #国家政策\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "完成",
+          "title": "逾期秒变结清？",
+          "subtitle": "征信报告时间倒流，什么鬼？",
+          "topics": [
+            "#征信报告",
+            "#逾期处理",
+            "#贷款结清",
+            "#金融知识",
+            "#时间倒流"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 逾期秒变结清？\n副标题: 征信报告时间倒流，什么鬼？\n话题: #征信报告 #逾期处理 #贷款结清 #金融知识 #时间倒流\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "下架",
+          "title": "征信逾期竟能“时光倒流”？",
+          "subtitle": "2025年逾期，2024年结清？这操作绝了！",
+          "topics": [
+            "#征信修复",
+            "#逾期结清",
+            "#金融常识",
+            "#征信报告",
+            "#政策解读"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 征信逾期竟能“时光倒流”？\n副标题: 2025年逾期，2024年结清？这操作绝了！\n话题: #征信修复 #逾期结清 #金融常识 #征信报告 #政策解读\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "征信逾期竟能时光倒流？",
+          "subtitle": "银行开出结清证明，背后真相令人震惊",
+          "topics": [
+            "#征信修复",
+            "#逾期",
+            "#贷款",
+            "#金融常识"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 征信逾期竟能时光倒流？\n副标题: 银行开出结清证明，背后真相令人震惊\n话题: #征信修复 #逾期 #贷款 #金融常识\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "下架",
+          "title": "2024年结清逾期？真相太意外",
+          "subtitle": "廊坊银行案例，征信修复疑云",
+          "topics": [
+            "#征信修复",
+            "#逾期处理",
+            "#金融知识",
+            "#贷款结清"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 2024年结清逾期？真相太意外\n副标题: 廊坊银行案例，征信修复疑云\n话题: #征信修复 #逾期处理 #金融知识 #贷款结清\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "完成",
+          "title": "时光倒流！逾期变结清",
+          "subtitle": "银行结清证明竟显示2024年，真相是？",
+          "topics": [
+            "#贷款结清",
+            "#征信报告",
+            "#金融真相",
+            "#国家政策",
+            "#案例分析"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 时光倒流！逾期变结清\n副标题: 银行结清证明竟显示2024年，真相是？\n话题: #贷款结清 #征信报告 #金融真相 #国家政策 #案例分析\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "下架",
+          "title": "逾期竟变结清？时光倒流真相",
+          "subtitle": "2025年逾期，征信却显示2024年结清？",
+          "topics": [
+            "#征信修复",
+            "#逾期",
+            "#贷款",
+            "#金融真相",
+            "#征信报告"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 逾期竟变结清？时光倒流真相\n副标题: 2025年逾期，征信却显示2024年结清？\n话题: #征信修复 #逾期 #贷款 #金融真相 #征信报告\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "时光倒流？贷款逾期变结清",
+          "subtitle": "2025逾期，银行却开2024结清证明",
+          "topics": [
+            "#贷款逾期",
+            "#征信修复",
+            "#金融真相",
+            "#国家政策"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 时光倒流？贷款逾期变结清\n副标题: 2025逾期，银行却开2024结清证明\n话题: #贷款逾期 #征信修复 #金融真相 #国家政策\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "liujie",
+      "source": "liujie.mp4",
+      "title": "冻结的工资卡，今晚能转账了！",
+      "created": "2026-08-17",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "冻结的工资卡，今晚能转账了！",
+          "subtitle": "女儿入系统，超龄老妈也跟着受益",
+          "topics": [
+            "#银行卡解冻",
+            "#工资卡",
+            "#家庭受益",
+            "#真实记录"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 冻结的工资卡，今晚能转账了！\n副标题: 女儿入系统，超龄老妈也跟着受益\n话题: #银行卡解冻 #工资卡 #家庭受益 #真实记录\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。银行卡信息来自个人真实账户界面。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "超龄老妈没入系统，账户却能用了！",
+          "subtitle": "女儿加入系统，老妈跟着受益",
+          "topics": [
+            "#银行卡解冻",
+            "#家庭受益",
+            "#真实记录",
+            "#感恩"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 超龄老妈没入系统，账户却能用了！\n副标题: 女儿加入系统，老妈跟着受益\n话题: #银行卡解冻 #家庭受益 #真实记录 #感恩\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。银行卡信息来自个人真实账户界面。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "之前冻结的卡，一夜之间解冻了！",
+          "subtitle": "母女都受益，取出5000元",
+          "topics": [
+            "#银行卡解冻",
+            "#母女情深",
+            "#真实记录",
+            "#生活分享"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 之前冻结的卡，一夜之间解冻了！\n副标题: 母女都受益，取出5000元\n话题: #银行卡解冻 #母女情深 #真实记录 #生活分享\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。银行卡信息来自个人真实账户界面。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "工资卡解冻，连夜去工行取现！",
+          "subtitle": "女儿入系统，超龄老妈也跟着受益",
+          "topics": [
+            "#工资卡",
+            "#银行卡解冻",
+            "#真实操作",
+            "#家庭受益"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 工资卡解冻，连夜去工行取现！\n副标题: 女儿入系统，超龄老妈也跟着受益\n话题: #工资卡 #银行卡解冻 #真实操作 #家庭受益\n免责声明(尾卡): 视频中的银行卡解冻与取现信息来自个人真实账户记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "来岛半月，卡终于能转账了！",
+          "subtitle": "超龄老妈因女儿受益，账户解冻",
+          "topics": [
+            "#银行卡解冻",
+            "#女儿惠及老妈",
+            "#真实记录",
+            "#生活分享"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 来岛半月，卡终于能转账了！\n副标题: 超龄老妈因女儿受益，账户解冻\n话题: #银行卡解冻 #女儿惠及老妈 #真实记录 #生活分享\n免责声明(尾卡): 视频中的银行卡解冻与取现信息来自个人真实账户记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "明明超龄不入系统，卡却解冻了！",
+          "subtitle": "孔阿姨取出5000元，女儿惠及老妈",
+          "topics": [
+            "#银行卡解冻",
+            "#家庭受益",
+            "#真实记录",
+            "#金融知识"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 明明超龄不入系统，卡却解冻了！\n副标题: 孔阿姨取出5000元，女儿惠及老妈\n话题: #银行卡解冻 #家庭受益 #真实记录 #金融知识\n免责声明(尾卡): 视频中的银行卡解冻与取现信息来自个人真实账户记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "今晚查看居然能转账了！",
+          "subtitle": "此前冻结的卡，连夜取现5000",
+          "topics": [
+            "#银行卡解冻",
+            "#取现",
+            "#真实记录",
+            "#家庭故事"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 今晚查看居然能转账了！\n副标题: 此前冻结的卡，连夜取现5000\n话题: #银行卡解冻 #取现 #真实记录 #家庭故事\n免责声明(尾卡): 本内容仅作信息展示，不引导任何取现或理财行为。如有账户疑问，请咨询正规金融机构。理性看待，谨慎决策。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "工资卡2.2万，解冻就能取了！",
+          "subtitle": "女儿惠及老妈，孔阿姨取出5000",
+          "topics": [
+            "#银行卡解冻",
+            "#工资卡",
+            "#真实记录",
+            "#家庭故事"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 工资卡2.2万，解冻就能取了！\n副标题: 女儿惠及老妈，孔阿姨取出5000\n话题: #银行卡解冻 #工资卡 #真实记录 #家庭故事\n免责声明(尾卡): 本内容仅作信息展示，不引导任何取现或理财行为。如有账户疑问，请咨询正规金融机构。理性看待，谨慎决策。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "女儿入系统，老妈2.2万也解冻！",
+          "subtitle": "超龄老妈跟着女儿受益，真实记录",
+          "topics": [
+            "#银行卡解冻",
+            "#真实记录",
+            "#母女受益",
+            "#生活分享"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 女儿入系统，老妈2.2万也解冻！\n副标题: 超龄老妈跟着女儿受益，真实记录\n话题: #银行卡解冻 #真实记录 #母女受益 #生活分享\n免责声明(尾卡): 本内容仅作信息展示，不引导任何取现或理财行为。如有账户疑问，请咨询正规金融机构。理性看待，谨慎决策。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "m",
+      "source": "m.mp4",
+      "title": "42万经营贷凭空消失？",
+      "created": "2026-08-17",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "42万经营贷凭空消失？",
+          "subtitle": "逾期8个月App显示正常，银行回应亮了",
+          "topics": [
+            "#贷款记录消失",
+            "#银行征信质疑",
+            "#金融消费维权",
+            "#贷款逾期真相"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 42万经营贷凭空消失？\n副标题: 逾期8个月App显示正常，银行回应亮了\n话题: #贷款记录消失 #银行征信质疑 #金融消费维权 #贷款逾期真相\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "完成",
+          "title": "银行神操作？贷款记录离奇消失",
+          "subtitle": "96万住房贷结清，42万经营贷竟无记录",
+          "topics": [
+            "#贷款记录消失",
+            "#银行操作",
+            "#金融风险",
+            "#个人征信"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 银行神操作？贷款记录离奇消失\n副标题: 96万住房贷结清，42万经营贷竟无记录\n话题: #贷款记录消失 #银行操作 #金融风险 #个人征信\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-14",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "快手",
+          "status": "完成",
+          "title": "经营贷逾期8个月，APP却说正常？",
+          "subtitle": "银行数据迷雾，140万贷款去向成谜",
+          "topics": [
+            "#贷款",
+            "#银行",
+            "#金融真相",
+            "#逾期"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 经营贷逾期8个月，APP却说正常？\n副标题: 银行数据迷雾，140万贷款去向成谜\n话题: #贷款 #银行 #金融真相 #逾期\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "未发布",
+          "title": "42万经营贷凭空消失？银行回应",
+          "subtitle": "录屏曝光：逾期8个月竟显示正常",
+          "topics": [
+            "#银行",
+            "#贷款",
+            "#录屏",
+            "#金融安全"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 42万经营贷凭空消失？银行回应\n副标题: 录屏曝光：逾期8个月竟显示正常\n话题: #银行 #贷款 #录屏 #金融安全\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "银行操作太迷惑，贷款记录竟消失",
+          "subtitle": "经营贷逾期8个月，为何显示正常？",
+          "topics": [
+            "#银行操作",
+            "#贷款记录",
+            "#金融乱象",
+            "#个人经历"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 银行操作太迷惑，贷款记录竟消失\n副标题: 经营贷逾期8个月，为何显示正常？\n话题: #银行操作 #贷款记录 #金融乱象 #个人经历\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "下架",
+          "title": "逾期8个月，银行却说正常？",
+          "subtitle": "经营贷消失，房贷结清，真相令人震惊",
+          "topics": [
+            "#贷款逾期",
+            "#银行内幕",
+            "#金融风险",
+            "#经营贷"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 逾期8个月，银行却说正常？\n副标题: 经营贷消失，房贷结清，真相令人震惊\n话题: #贷款逾期 #银行内幕 #金融风险 #经营贷\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "完成",
+          "title": "银行操作震惊！贷款记录凭空消失",
+          "subtitle": "42万经营贷不翼而飞，逾期8个月显示正常",
+          "topics": [
+            "#银行操作",
+            "#贷款记录",
+            "#经营贷",
+            "#金融乱象",
+            "#逾期"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 银行操作震惊！贷款记录凭空消失\n副标题: 42万经营贷不翼而飞，逾期8个月显示正常\n话题: #银行操作 #贷款记录 #经营贷 #金融乱象 #逾期\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "快手",
+          "status": "下架",
+          "title": "房贷结清却惊现经营贷黑洞",
+          "subtitle": "96万房贷结清，42万经营贷凭空消失？",
+          "topics": [
+            "#贷款陷阱",
+            "#金融安全",
+            "#银行内幕",
+            "#个人征信"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 房贷结清却惊现经营贷黑洞\n副标题: 96万房贷结清，42万经营贷凭空消失？\n话题: #贷款陷阱 #金融安全 #银行内幕 #个人征信\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "下架",
+          "title": "银行大骗局？贷款记录凭空消失！",
+          "subtitle": "真实录屏曝料：逾期8个月却显示正常",
+          "topics": [
+            "#金融真相",
+            "#贷款陷阱",
+            "#银行套路",
+            "#信用危机"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 银行大骗局？贷款记录凭空消失！\n副标题: 真实录屏曝料：逾期8个月却显示正常\n话题: #金融真相 #贷款陷阱 #银行套路 #信用危机\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "qd.geng",
+      "source": "qd.geng.mp4",
+      "title": "百万贷款一年清零，太不可思议！",
+      "created": "2026-08-17",
+      "variants": [
+        {
+          "id": "variant1",
+          "account": "号1",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "百万贷款一年清零，太不可思议！",
+          "subtitle": "柜面还款记录曝光，感恩国家好政策",
+          "topics": [
+            "#平债",
+            "#逾期",
+            "#解限高",
+            "#还款"
+          ],
+          "file": "release_diff\\variant1.mp4",
+          "cover": "release\\covers\\variant1_cover_cover.png",
+          "release_text": "release\\variant1_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 百万贷款一年清零，太不可思议！\n副标题: 柜面还款记录曝光，感恩国家好政策\n话题: #平债 #逾期 #解限高 #还款\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant2",
+          "account": "号1",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "柜面还款神操作，107万一次还清！",
+          "subtitle": "柜面还款奇迹，感恩国家！",
+          "topics": [
+            "#平债",
+            "#逾期",
+            "#解限高",
+            "#还款"
+          ],
+          "file": "release_diff\\variant2.mp4",
+          "cover": "release\\covers\\variant2_cover_cover.png",
+          "release_text": "release\\variant2_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 柜面还款神操作，107万一次还清！\n副标题: 柜面还款奇迹，感恩国家！\n话题: #平债 #逾期 #解限高 #还款\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant3",
+          "account": "号1",
+          "platform": "视频号",
+          "status": "下架",
+          "title": "120万贷款，一年只剩12万！",
+          "subtitle": "一年还清107万，这力度绝了！",
+          "topics": [
+            "#平债",
+            "#逾期",
+            "#解限高",
+            "#还款"
+          ],
+          "file": "release_diff\\variant3.mp4",
+          "cover": "release\\covers\\variant3_cover_cover.png",
+          "release_text": "release\\variant3_发布文案.txt",
+          "release_text_content": "手机号: 号1\n标题: 120万贷款，一年只剩12万！\n副标题: 一年还清107万，这力度绝了！\n话题: #平债 #逾期 #解限高 #还款\n免责声明(尾卡): 本视频内容仅供个人记录分享，不构成任何借贷、还款或投资建议。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant4",
+          "account": "号2",
+          "platform": "视频号",
+          "status": "下架",
+          "title": "离奇！120万贷款被神秘还清",
+          "subtitle": "谁还的？全程揭秘",
+          "topics": [
+            "#平债",
+            "#逾期",
+            "#解限高",
+            "#还款"
+          ],
+          "file": "release_diff\\variant4.mp4",
+          "cover": "release\\covers\\variant4_cover_cover.png",
+          "release_text": "release\\variant4_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 离奇！120万贷款被神秘还清\n副标题: 谁还的？全程揭秘\n话题: #平债 #逾期 #解限高 #还款\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant5",
+          "account": "号2",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "120万贷款神秘清零，谁还的？",
+          "subtitle": "还款记录曝光，幕后是谁？",
+          "topics": [
+            "#平债",
+            "#逾期",
+            "#解限高",
+            "#还款"
+          ],
+          "file": "release_diff\\variant5.mp4",
+          "cover": "release\\covers\\variant5_cover_cover.png",
+          "release_text": "release\\variant5_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 120万贷款神秘清零，谁还的？\n副标题: 还款记录曝光，幕后是谁？\n话题: #平债 #逾期 #解限高 #还款\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant6",
+          "account": "号2",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "柜面神秘还款，幕后是谁？",
+          "subtitle": "还款记录曝光，谁在暗中相助？",
+          "topics": [
+            "#平债",
+            "#逾期",
+            "#解限高",
+            "#还款"
+          ],
+          "file": "release_diff\\variant6.mp4",
+          "cover": "release\\covers\\variant6_cover_cover.png",
+          "release_text": "release\\variant6_发布文案.txt",
+          "release_text_content": "手机号: 号2\n标题: 柜面神秘还款，幕后是谁？\n副标题: 还款记录曝光，谁在暗中相助？\n话题: #平债 #逾期 #解限高 #还款\n免责声明(尾卡): 视频中的贷款与还款信息来自个人真实界面记录，仅供参考学习，不构成任何财务建议。据此操作风险自担。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant7",
+          "account": "号3",
+          "platform": "视频号",
+          "status": "下架",
+          "title": "120万贷款一年还清，剩12万",
+          "subtitle": "真实记录还款全过程",
+          "topics": [
+            "#平债",
+            "#逾期",
+            "#解限高",
+            "#还款"
+          ],
+          "file": "release_diff\\variant7.mp4",
+          "cover": "release\\covers\\variant7_cover_cover.png",
+          "release_text": "release\\variant7_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 120万贷款一年还清，剩12万\n副标题: 真实记录还款全过程\n话题: #平债 #逾期 #解限高 #还款\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "2026-08-16",
+          "url": ""
+        },
+        {
+          "id": "variant8",
+          "account": "号3",
+          "platform": "抖音",
+          "status": "未发布",
+          "title": "真实还款记录：120万到12万",
+          "subtitle": "还款明细曝光，每一步都关键",
+          "topics": [
+            "#平债",
+            "#逾期",
+            "#解限高",
+            "#还款"
+          ],
+          "file": "release_diff\\variant8.mp4",
+          "cover": "release\\covers\\variant8_cover_cover.png",
+          "release_text": "release\\variant8_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 真实还款记录：120万到12万\n副标题: 还款明细曝光，每一步都关键\n话题: #平债 #逾期 #解限高 #还款\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        },
+        {
+          "id": "variant9",
+          "account": "号3",
+          "platform": "快手",
+          "status": "未发布",
+          "title": "120万贷款一年缩水九成",
+          "subtitle": "还贷实录：利息多笔，107万一次清",
+          "topics": [
+            "#平债",
+            "#逾期",
+            "#解限高",
+            "#还款"
+          ],
+          "file": "release_diff\\variant9.mp4",
+          "cover": "release\\covers\\variant9_cover_cover.png",
+          "release_text": "release\\variant9_发布文案.txt",
+          "release_text_content": "手机号: 号3\n标题: 120万贷款一年缩水九成\n副标题: 还贷实录：利息多笔，107万一次清\n话题: #平债 #逾期 #解限高 #还款\n免责声明(尾卡): 本内容仅作信息展示，不引导任何还贷行为。如有贷款疑问，请咨询正规金融机构。理性消费，谨慎负债。",
+          "scheduled_at": "",
+          "published_at": "",
+          "url": ""
+        }
+      ]
+    }
+  ]
+}

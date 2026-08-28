@@ -17,3 +17,8 @@ deploy/matrix-site/out/
 deploy/matrix-site.zip
 __pycache__/
 chapters.json
+
+# 运维/密钥（绝不提交）
+_tmp_133.ppk
+_deploy/
+_vvv/

@@ -98,6 +98,9 @@
   <button class="ghost" onclick="save()">💾 保存到 notes.json</button>
   <button onclick="buildBlocks()">🧱 分块并保存（生成 blocks.json）</button>
   <button class="ghost" onclick="reloadServer()">🔄 重载服务器数据</button>
+  <span style="color:#8a90a0;font-size:12px">默认字号</span>
+  <input id="dfltfs" class="fs" type="number" min="8" max="200" step="1" value="40"
+         title="新增标注的默认字号（px，成片所见即所得）">
   <button class="ghost" onclick="exportTxt()">📄 导出纯文本</button>
   <span id="now">00:00:00:00</span>
 </div>
@@ -107,7 +110,7 @@
   操作：① 播放到关键画面 → 暂停 → 点「📍 突出标注」→ 在画面上点一下 → 弹层输入文字（**Enter 换行**，Ctrl+Enter 确定）。
   ② 画面上<b>只显示文字</b>（无气泡框）：可<b>直接拖动</b>调位置，也可在表格「位置 x/y%」微调。
   <b>文字被限制在画面中心 64% 安全区内</b>（成片 desync 差异裁切最坏单边 17%，预览与成片完全一致）：靠边的标注会被自动拉回安全区边缘，请把文字放在安全区内。
-  ③ 每条可单独设<b>文字颜色 / 字体 / 字号</b>（表格「样式」列，字号 8-48）。
+  ③ 每条可单独设<b>文字颜色 / 字体 / 字号</b>（表格「样式」列，字号 8-200）；顶部「默认字号」决定新增标注的字号。相同字号在预览与成片里<b>所见即所得、大小完全一致</b>。
   ④ 把「位置 x/y%」<b>留空</b> → 变为<b>全宽字幕</b>：整段文字全部显示在画面底部，多条依次排开不重叠。
   ⑤ 标注按<b>时间段显示</b>（标注模式下也一样，多条不会叠在一起）：编辑某条时把播放头拖到它的时间段。
   ⑥ 「重要」勾选 = 参与承转/解读；不勾 = 仅参考。
@@ -129,6 +132,13 @@ vname.textContent = '__VNAME__';
 const DRAFT_KEY = 'notes_draft_' + vname.textContent;
 let notes = [];
 let hlMode = false;
+
+/* 新增标注的默认字号（页面顶部「默认字号」可改；所见即所得，与成片一致） */
+function defaultFs() {
+  const el = document.getElementById('dfltfs');
+  const v = el ? Number(el.value) : 40;
+  return isNaN(v) ? 40 : Math.max(8, Math.min(200, Math.round(v)));
+}
 let drag = null;      // {n, startX, startY, x0, y0}
 let suppressClick = false;   // 拖动结束后短暂抑制 click，防止误弹新增标注
 let extraBlocks = 3;         // 下拉预置的空块位数（点「新增块」可增加）
@@ -140,6 +150,22 @@ v.addEventListener('timeupdate', () => {
 v.addEventListener('seeking', updateOverlayHl);
 v.addEventListener('play', updateOverlayHl);
 v.addEventListener('pause', updateOverlayHl);
+
+/* 视频元数据就绪（拿到真实 videoWidth）后，用正确分辨率重排所有标注：
+   sizeMk 依赖 v.videoWidth 做所见即所得缩放；首次 renderOverlay 若早于视频元数据，
+   v.videoWidth=0 会退回 368 基准，导致字号偏大且不会再修正。监听 loadedmetadata 兜底修正。
+   换个判断：用户说"标注字号比早前大/改字号回不到原来大小"= 首次渲染用了 368 基准的残留。 */
+function reflowAll() {
+  if (!v.videoWidth) return;                 // 视频未就绪则跳过，等 loadedmetadata 再触发
+  notes.forEach(n => {
+    if (!n._el) return;
+    sizeMk(n);
+    if (n.x != null && n.y != null) posMk(n);
+  });
+  layoutSubs();
+}
+v.addEventListener('loadedmetadata', reflowAll);
+v.addEventListener('loadeddata', reflowAll);
 
 function fmt(t) {
   const ms = Math.max(0, Math.round(t * 1000));
@@ -190,12 +216,17 @@ function clamp01(s) {
 }
 function clampFs(s) {
   const x = Number(s);
-  return isNaN(x) ? 15 : Math.max(8, Math.min(48, x));
+  return isNaN(x) ? 15 : Math.max(8, Math.min(200, x));
 }
 /* 归一化：旧数据 scale -> fontsize（15×scale），补齐默认颜色/字体 */
 function normalize(n) {
   if (n && n.kind === 'highlight') {
-    n.fontsize = clampFs(n.fontsize != null ? n.fontsize : Math.round(15 * (n.scale || 1)));
+    let fs = n.fontsize;
+    if (fs == null) {
+      if (n.scale != null) fs = Math.round(15 * n.scale);   // 旧版 scale -> fontsize 迁移
+      else fs = defaultFs();                                // 全新标注用「默认字号」（所见即所得）
+    }
+    n.fontsize = clampFs(fs);
     n.color = n.color || '#ffd166';
     n.font = n.font || '微软雅黑';
     delete n.scale;   // 已换算进 fontsize，不再使用
@@ -209,14 +240,14 @@ function mark() {
   const r = ov.getBoundingClientRect();
   openMkEdit(r.left + r.width / 2, r.top + r.height / 2,
     `画面内容（开始时间已取：${fmt(t)}，结束时间稍后在表格里改；Enter 换行）`, text => {
-      notes.push({ start: Math.round(t * 1000) / 1000, end: Math.round((t + 2) * 1000) / 1000, text, important: true });
+      notes.push({ start: Math.round(t * 1000) / 1000, end: Math.round((t + 2) * 1000) / 1000, text, important: true, fontsize: defaultFs() });
       render();
       saveDraft();
     });
 }
 function addRow() {
   const t = v.currentTime;
-  notes.push({ start: Math.round(t * 1000) / 1000, end: Math.round((t + 2) * 1000) / 1000, text: '', important: true });
+  notes.push({ start: Math.round(t * 1000) / 1000, end: Math.round((t + 2) * 1000) / 1000, text: '', important: true, fontsize: defaultFs() });
   render();
   saveDraft();
 }
@@ -362,7 +393,7 @@ function render() {
                       : '') +
                      '<input type="color" value="' + esc(n.color || '#ffd166') + '">' +
                      '<select class="sty">' + fontOpts + '</select>' +
-                     '<input class="fs" type="number" min="8" max="48" step="1" value="' + (n.fontsize || 15) + '">';
+                     '<input class="fs" type="number" min="8" max="200" step="1" value="' + (n.fontsize || 15) + '">';
       const boxSel = c4.querySelector('.mkbox');
       if (boxSel) boxSel.onchange = e => { n.box = e.target.value === '1'; updateMkStyle(n); saveDraft(); };
       c4.querySelector('input[type=color]').onchange = e => { n.color = e.target.value; updateMkStyle(n); saveDraft(); };

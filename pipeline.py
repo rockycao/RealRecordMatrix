@@ -224,6 +224,7 @@ def cmd_blocks(video, gap=2.5):
     for b in blocks:
         b["duration_sec"] = round(b["end"] - b["start"], 3)
         b["text"] = "；".join(b["texts"])
+        b["keep"] = True   # 人工改 false=删除该块（不被任何变体选中）
         b.pop("texts")
     save_json(d / "blocks.json", {"video": video, "gap_sec": gap, "blocks": blocks})
     print(f"[blocks] {len(blocks)} 个语义块 -> out/{Path(video).stem}/blocks.json"
@@ -305,7 +306,7 @@ def llm_json(prompt):
 def cmd_generate(video):
     d = workdir(video)
     bd = load_json(d / "blocks.json")
-    blocks = bd["blocks"]
+    blocks = [b for b in bd["blocks"] if b.get("keep", True)]   # 未被选择/人工 keep=false 的块直接删除
     ids = [b["id"] for b in blocks]
     by_id = {b["id"]: b for b in blocks}
     total = probe_dur(video)   # 用视频实际时长定承转上限（playbook 二），非块时长和
@@ -439,7 +440,7 @@ def make_card_video(png, out, dur, vw, vh):
         "-loop", "1", "-i", str(png),
         "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
         "-vf", f"scale={vw}:{vh}:force_original_aspect_ratio=decrease,"
-               f"pad={vw}:{vh}:(ow-iw)/2:(oh-ih)/2:color=black",
+               f"pad={vw}:{vh}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1",
         "-t", f"{dur:.2f}", "-c:v", "libx264", "-preset", "veryfast",
         "-pix_fmt", "yuv420p", "-r", "30",
         "-c:a", "aac", "-ar", "44100", "-shortest", str(out))
@@ -499,7 +500,7 @@ def render_mark_png(path, text, color="#ffd166", font="微软雅黑", fontsize=1
     自动换行 ≤ max_w。返回 (W,H), (W//2,H//2)。"""
     from PIL import Image, ImageDraw, ImageFont
     s = max(1, int(ssaa if ssaa else SSAA))
-    t_fs = max(10, int(round(float(fontsize or 15) * vw / 368.0)))   # 目标字号（368 基准 × vw 缩放）
+    t_fs = max(10, int(round(float(fontsize or 15))))   # 目标字号 = fontsize 原样（所见即所得：预览字号/显示宽=成片字号/视频宽）
     BLACK = (18, 18, 18, 255)
     YELLOW = (255, 210, 0, 230)          # 黄底（略透明，贴合原画面）
     fill = color if not box else BLACK   # box 黄底黑字用黑字；纯文字用所选 color
@@ -547,7 +548,7 @@ def render_sub_png(path, text, vw, color="#ffd166", font="微软雅黑", fontsiz
     s = max(1, int(SSAA))
     margin = max(10, int(round(vw * DESYNC_MARGIN)))   # 字幕文字进 desync 安全区（左右各留 18%）
     W = max(120, vw - margin * 2)
-    t_fs = max(10, int(round(float(fontsize or 15) * vw / 368)))
+    t_fs = max(10, int(round(float(fontsize or 15))))   # 目标字号 = fontsize 原样（所见即所得）
     # 布局用目标字号在目标分辨率判定
     tft = ImageFont.truetype(font_file(font, bold=True), t_fs)
     rgb = hex_to_rgb(color)
@@ -675,8 +676,8 @@ def cmd_compose(video):
         ]
         for i, t in enumerate(defaults, 1):
             (disc_dir / f"d{i}.txt").write_text(t, encoding="utf-8")
-    # 片头：优先合并 PPT covers 产物（封面页 1.2s + 概述页 OV_SEC），否则降级 PIL 概述卡（按变体版本）
-    oviews = bd.get("overview_versions") or []   # 2026-08-17：概述每手机号一版（3 版）→ 2026-08-17 晚升级每变体一版（9 版）
+    # 片头：只放封面页 1.2s（立即进正片，降低前2秒跳出率）；概述页移到片尾、免责声明之前
+    oviews = bd.get("overview_versions") or []   # 概述每手机号一版（3 版）→ 每变体一版（9 版）
     covers_dir = d / "release" / "covers"
     for vd in variants:
         v = vd["variant"]
@@ -684,20 +685,11 @@ def cmd_compose(video):
         ov_text = (oviews[v - 1] if len(oviews) >= v
                    else (oviews[phone_idx - 1] if len(oviews) >= phone_idx else overview)).strip()
         items = []
-        head = [(covers_dir / f"variant{v}_cover_cover.png", 1.2),
-                (covers_dir / f"variant{v}_cover_overview.png", OV_SEC)]
-        if all(p.exists() for p, _ in head):
-            for png, dur in head:
-                tag = "cover" if "cover_cover" in png.name else "overview"
-                seg = d / f"_head_v{v}_{tag}.mp4"
-                make_card_video(png, seg, dur, vw, vh)
-                items.append(seg)
-        elif ov_text:
-            ov_png = assets / f"overview_{phone_idx}.png"
-            render_card(ov_text, ov_png, size=(vw * 2, vh * 2))
-            ov = d / f"_ov_v{v}.mp4"
-            make_card_video(ov_png, ov, OV_SEC, vw, vh)
-            items.append(ov)
+        cover_png = covers_dir / f"variant{v}_cover_cover.png"
+        if cover_png.exists():
+            seg = d / f"_head_v{v}_cover.mp4"
+            make_card_video(cover_png, seg, 1.2, vw, vh)
+            items.append(seg)
         breaks = {tr.get("position"): tr for tr in vd.get("transitions", [])}
         # 块级切段 + 人工突出标注叠加 + 断点处插承转卡
         notes_path = d / "notes.json"
@@ -708,6 +700,7 @@ def cmd_compose(video):
             run(FFMPEG, "-y", "-loglevel", "error",
                 "-ss", f"{b['start']:.3f}", "-i", video,
                 "-t", f"{b['duration_sec']:.3f}",
+                "-vf", "setsar=1",
                 "-c:v", "libx264", "-preset", "veryfast",
                 "-pix_fmt", "yuv420p", "-r", "30",
                 "-c:a", "aac", "-ar", "44100", str(seg))
@@ -735,6 +728,13 @@ def cmd_compose(video):
                 card = d / f"_card_v{v}_{k}.mp4"
                 make_card_video(card_png, card, CARD_SEC, vw, vh)
                 items.append(card)
+        # 概述卡（片尾：免责声明之前；变体级 overview_versions，回退 phone 版/全片概述）
+        if ov_text:
+            ov_png = assets / f"overview_{phone_idx}.png"
+            render_card(ov_text, ov_png, size=(vw * 2, vh * 2))
+            ov = d / f"_ov_v{v}.mp4"
+            make_card_video(ov_png, ov, OV_SEC, vw, vh)
+            items.append(ov)
         # 免责尾卡（变体1-3→号1, 4-6→号2, 7-9→号3）
         phone_idx = (v - 1) // 3
         dtext = (disc_dir / f"d{phone_idx + 1}.txt").read_text(encoding="utf-8").strip()
@@ -983,41 +983,37 @@ def make_cover_pptx(out, title, subtitle, topics, overview, disclaimer="", phone
         f.name = "Microsoft YaHei"
         return tb
 
-    # ============ 第 1 页：封面 ============
+    # ============ 第 1 页：封面（精简：标题+副标+话题，去除冗余层级，防重叠） ============
     s = prs.slides.add_slide(blank)
     if bg:
         s.shapes.add_picture(str(bg), 0, 0, width=prs.slide_width, height=prs.slide_height)
     else:
         paint_bg(s)
-    # 左上几何角标（L 形金色）—— 移进 desync 安全区（页 4.5x8"，四周各留 18%）
-    rect(s, Inches(0.81), Inches(1.44), Inches(0.55), Inches(0.09), YEL)
-    rect(s, Inches(0.81), Inches(1.44), Inches(0.09), Inches(0.55), YEL)
-    # 右上装饰细线 + 栏目名
-    rule(s, Inches(2.94), Inches(1.44), Inches(0.75), Pt(1.2), DIM)
-    txt(s, Inches(1.2), Inches(1.5), Inches(2.4), Inches(0.35), "真实录屏 · 贷款观察", 12, GRY)
-    # 中央主标题（粗体大字，纵向居中）
-    txt(s, Inches(0.81), Inches(2.1), Inches(2.88), Inches(1.8), title, 32, WHI,
-        bold=True, anchor=MSO_ANCHOR.MIDDLE, spacing=1.15)
+    # 顶部品牌行（唯一非内容辅助信息，缩小字号，右下角定位不干扰主标题）
+    txt(s, Inches(0.81), Inches(0.55), Inches(2.88), Inches(0.3), "真实录屏 · 信息观察", 11, GRY,
+        align=PP_ALIGN.LEFT)
+    # 中央主标题（粗体大字号，纵向居中，完整显示为多行不截断）
+    txt(s, Inches(0.55), Inches(2.5), Inches(3.4), Inches(2.2), title, 36, WHI,
+        bold=True, anchor=MSO_ANCHOR.MIDDLE, spacing=1.1)
     # 标题下金色强调线
-    rule(s, Inches(1.7), Inches(4.05), Inches(1.1), Pt(3), YEL)
-    # 副标题
-    txt(s, Inches(0.81), Inches(4.2), Inches(2.88), Inches(0.8), subtitle, 15, YEL,
+    rule(s, Inches(1.7), Inches(5.05), Inches(1.1), Pt(3), YEL)
+    # 副标题（一句，最大3行）
+    txt(s, Inches(0.55), Inches(5.3), Inches(3.4), Inches(1.1), subtitle, 17, YEL,
         anchor=MSO_ANCHOR.MIDDLE, spacing=1.2)
-    # 话题标签（胶囊横向排布，超宽换行；全部在安全区内）
-    tags = topics.split() if topics else []
-    tx, ty = Inches(0.81), Inches(5.1)
+    # 话题标签（胶囊，最多 3 个，单行横排，超出用省略）
+    tags = topics.split()[:3]
+    tx, ty = Inches(0.81), Inches(6.55)
     for tg in tags:
-        tw = Inches(0.30 + len(tg) * 0.16)
-        if (tx - Inches(0.81)) + tw > Inches(2.88):
-            tx, ty = Inches(0.81), ty + Inches(0.46)
-        rect(s, tx, ty, tw, Inches(0.34), DIM, rounded=True)
-        txt(s, tx, ty + Inches(0.045), tw, Inches(0.26), tg, 11, WHI)
+        tw = Inches(0.34 + len(tg) * 0.20)
+        if tx + tw > Inches(3.69):
+            tx, ty = Inches(0.81), ty + Inches(0.5)
+        rect(s, tx, ty, tw, Inches(0.36), DIM, rounded=True)
+        txt(s, tx, ty + Inches(0.06), tw, Inches(0.26), tg, 12, WHI)
         tx += tw + Inches(0.12)
-    # 底部：分隔线 + 小字（安全区底部）
-    rule(s, Inches(0.81), Inches(6.05), Inches(2.88), Pt(1), DIM)
-    txt(s, Inches(0.81), Inches(6.1), Inches(2.88), Inches(0.3), "完整录屏 · 关键画面标注", 10, GRY)
+    # 底部角标（可读小提示，不承载主体信息）
+    txt(s, Inches(0.81), Inches(7.55), Inches(2.88), Inches(0.3), "完整录屏 · 画面为准", 10, GRY)
 
-    # ============ 第 2 页：概述页 ============
+    # ============ 第 2 页：概述页（精简，概述截断防超100字） ============
     s = prs.slides.add_slide(blank)
     if bg:
         s.shapes.add_picture(str(bg), 0, 0, width=prs.slide_width, height=prs.slide_height)
@@ -1025,10 +1021,14 @@ def make_cover_pptx(out, title, subtitle, topics, overview, disclaimer="", phone
         paint_bg(s)
     rule(s, Inches(0.81), Inches(1.44), Inches(0.8), Pt(3), YEL)
     txt(s, Inches(0.81), Inches(1.5), Inches(2.88), Inches(0.35), "视频全貌 · 真实录屏", 12, GRY)
-    txt(s, Inches(0.81), Inches(2.0), Inches(2.88), Inches(3.9), overview, 18, WHI,
-        align=PP_ALIGN.LEFT, spacing=1.4)
+    # 概述截断到 ~60 字（一句结论，避免长文本淹没前 2 秒）
+    ov_clean = " ".join(overview.split())
+    if len(ov_clean) > 60:
+        ov_clean = ov_clean[:60].rstrip("，。；：、 ") + "……"
+    txt(s, Inches(0.81), Inches(2.1), Inches(2.88), Inches(3.5), ov_clean, 19, WHI,
+        align=PP_ALIGN.LEFT, spacing=1.35, anchor=MSO_ANCHOR.TOP)
     rule(s, Inches(0.81), Inches(6.2), Inches(2.88), Pt(1), DIM)
-    txt(s, Inches(0.81), Inches(6.25), Inches(2.88), Inches(0.3),
+    txt(s, Inches(0.81), Inches(6.3), Inches(2.88), Inches(0.3),
         "完整过程见视频画面 · 数据以画面为准", 10, GRY, align=PP_ALIGN.LEFT)
     # ============ 第 3 页：发布文案页（照此发布，可编辑） ============
     s = prs.slides.add_slide(blank); paint_bg(s)
@@ -1055,7 +1055,8 @@ def make_cover_pptx(out, title, subtitle, topics, overview, disclaimer="", phone
 
 
 def cmd_covers(video):
-    """为每个变体生成 9:16 PPTX（封面+概述+发布文案页，release/covers/），并尝试用本机 PowerPoint 导出 PNG。"""
+    """为每个变体生成 9:16 PPTX（封面+概述+发布文案页，release/covers/），并尝试用本机 PowerPoint 导出 PNG。
+    导出 PNG 分辨率与素材同宽高（不再固定 450x800，避免放大糊）。"""
     d = workdir(video)
     variants = load_json(d / "variants.json")
     bd = load_json(d / "blocks.json")
@@ -1063,6 +1064,8 @@ def cmd_covers(video):
     covers = d / "release" / "covers"
     covers.mkdir(parents=True, exist_ok=True)
     disc_dir = d / "disclaimers"
+    cw, chh = probe_size(video)   # 素材分辨率，导出 PNG 与之相同（防放大模糊）
+    cw = max(900, cw); chh = max(1600, chh)   # 兜底最低 900x1600，兼容 544/720 等低分辨率素材放大
     for vd in variants:
         v = vd["variant"]
         phone_idx = (v - 1) // 3 + 1
@@ -1089,7 +1092,7 @@ def cmd_covers(video):
         "  $pres = $pp.Presentations.Open($_.FullName, $true, $false, $false)\n"
         "  for ($i=1; $i -le $pres.Slides.Count; $i++) {\n"
         "    $suffix = if ($i -eq 1) { 'cover' } elseif ($i -eq 2) { 'overview' } else { 'pub' }\n"
-        "    $pres.Slides.Item($i).Export((Join-Path $_.DirectoryName ($_.BaseName + '_' + $suffix + '.png')), 'PNG', 450, 800)\n"
+        "    $pres.Slides.Item($i).Export((Join-Path $_.DirectoryName ($_.BaseName + '_' + $suffix + '.png')), 'PNG', " + str(cw) + ", " + str(chh) + ")\n"
         "  }\n"
         "  $pres.Close()\n"
         "}\n"
