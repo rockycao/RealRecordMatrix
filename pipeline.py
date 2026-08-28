@@ -682,6 +682,14 @@ def cmd_compose(video):
     for vd in variants:
         v = vd["variant"]
         phone_idx = (v - 1) // 3 + 1
+        # 合成源：优先用 desync 前置基础镜头（src_diff），号3 的 src_diff = 原始画面
+        src_diff = d / "src_diff" / f"variant{v}.mp4"
+        block_src = str(src_diff) if src_diff.exists() else str(video)
+        # 块顺序：号3 不重排（保持原始块顺序），号1/号2 用 variants.block_order
+        if phone_idx == 3:
+            order = [b["id"] for b in sorted(blocks.values(), key=lambda x: x["id"])]
+        else:
+            order = vd["block_order"]
         ov_text = (oviews[v - 1] if len(oviews) >= v
                    else (oviews[phone_idx - 1] if len(oviews) >= phone_idx else overview)).strip()
         items = []
@@ -694,11 +702,11 @@ def cmd_compose(video):
         # 块级切段 + 人工突出标注叠加 + 断点处插承转卡
         notes_path = d / "notes.json"
         notes = load_json(notes_path) if notes_path.exists() else []
-        for k, bid in enumerate(vd["block_order"]):
+        for k, bid in enumerate(order):
             b = blocks[bid]
             seg = d / f"_seg_v{v}_{bid}.mp4"
             run(FFMPEG, "-y", "-loglevel", "error",
-                "-ss", f"{b['start']:.3f}", "-i", video,
+                "-ss", f"{b['start']:.3f}", "-i", block_src,
                 "-t", f"{b['duration_sec']:.3f}",
                 "-vf", "setsar=1",
                 "-c:v", "libx264", "-preset", "veryfast",
@@ -1151,46 +1159,49 @@ def cmd_bgm(video):
 # 同一手机号跨平台（v1/v2/v3）不查重，可共用裁切。故裁切方案按手机号分 3 组，
 # 同手机号 3 平台共用一组取景；噪点 seed 仍按变体（同手机号轻差异、无查重风险）。
 def cmd_desync(video):
-    """成片差异化：按手机号分 3 组取景裁剪+轻微调色+随机噪点(每变体不同seed)，输出 release_diff/。
-    不变形原理：crop 与原始画面同比例(zoom)，再 scale 回原分辨率 = 纯推近/拉远取景。
-    位置(xr,yr)∈[0,1]：0=左/上，0.5=居中，1=右/下。噪点强度可用 NOISE_STRENGTH 覆盖(默认8)。
-    产物 release_diff/variantN.mp4，不覆盖 release/ 与 release_bgm/。"""
+    """【前置差异化】对【源素材】按手机号取景/调色/噪点，生成 9 个差异化"合成基础镜头" src_diff/。
+    作用在 render/compose 之前：compose 从 src_diff 切块+叠字，使封面/插页文字在差异化后画面居中，
+    不再对含文字的成片 crop（消除标题偏移）。号3(v7-v9) **不做** desync（保持原始画面）。
+    产物 src_diff/variantN.mp4，不覆盖 release/ 与 release_bgm/。"""
     d = workdir(video)
-    src_dir = d / "release_bgm" if (d / "release_bgm").exists() else d / "release"
-    out_dir = d / "release_diff"
+    out_dir = d / "src_diff"
     out_dir.mkdir(exist_ok=True)
     noise_strength = int(os.environ.get("NOISE_STRENGTH", "8"))
-    # (zoom, xr, yr, 对比度, 饱和度, 亮度) —— 3 组按手机号（同平台账户互查，故手机号间必须互异）
-    # P1 居中推近 / P2 裁左+下（画面偏右上）/ P3 裁右+上（画面偏左下）；单边裁切 ≤17% 兼容 DESYNC_MARGIN=18%
+    # (zoom, xr, yr, 对比度, 饱和度, 亮度)；号1/号2 用，号3 不 desync
     plan = {
-        1: (0.86, 0.50, 0.50, 1.05, 0.97, 0.01),  # 手机号1（v1-v3 视频号/抖音/快手 共用）
-        2: (0.83, 1.00, 0.00, 1.09, 0.93, 0.03),  # 手机号2（v4-v6 共用）
-        3: (0.90, 0.00, 1.00, 1.03, 1.04, 0.00),  # 手机号3（v7-v9 共用）
+        1: (0.86, 0.50, 0.50, 1.05, 0.97, 0.01),
+        2: (0.83, 1.00, 0.00, 1.09, 0.93, 0.03),
     }
+    w0, h0 = probe_size(video)
     done = 0
     for v in range(1, N_VARIANTS + 1):
         phone = (v - 1) // 3 + 1
-        zoom, xr, yr, contrast, sat, bright = plan[phone]
-        src = src_dir / f"variant{v}.mp4"
-        if not src.exists():
-            print(f"  变体#{v} 缺 {src.name}，跳过")
+        dst = out_dir / f"variant{v}.mp4"
+        if phone == 3:
+            # 号3 不 desync：直接编码源画面（保持原始）
+            run(FFMPEG, "-y", "-loglevel", "error", "-i", str(video),
+                "-c:v", "libx264", "-preset", "veryfast",
+                "-pix_fmt", "yuv420p", "-r", "30",
+                "-c:a", "aac", "-ar", "44100", str(dst))
+            print(f"  变体#{v} [手机号3] 不 desync（原始画面）-> {dst.name}")
+            done += 1
             continue
-        w0, h0 = probe_size(src)
+        zoom, xr, yr, contrast, sat, bright = plan[phone]
         cw, ch = max(2, int(w0 * zoom)), max(2, int(h0 * zoom))
         x, y = int((w0 - cw) * xr), int((h0 - ch) * yr)
         seed = 900 + v * 137
-        dst = out_dir / f"variant{v}.mp4"
         vf = (f"crop={cw}:{ch}:{x}:{y},scale={w0}:{h0},"
               f"eq=contrast={contrast}:saturation={sat}:brightness={bright},"
               f"noise=alls={noise_strength}:allf=t+u:all_seed={seed}")
-        run(FFMPEG, "-y", "-loglevel", "error", "-i", str(src),
-            "-vf", vf, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
-            "-c:a", "copy", str(dst))
+        run(FFMPEG, "-y", "-loglevel", "error", "-i", str(video),
+            "-vf", vf, "-c:v", "libx264", "-preset", "veryfast",
+            "-pix_fmt", "yuv420p", "-r", "30",
+            "-c:a", "aac", "-ar", "44100", str(dst))
         print(f"  变体#{v} [手机号{phone}] zoom={zoom:.2f} 位置=({xr:.0%},{yr:.0%}) "
               f"eq=({contrast},{sat},{bright}) seed={seed} -> {dst.name}")
         done += 1
-    print(f"[desync] 完成：{done}/{N_VARIANTS} 个变体差异化成片，产物在 release_diff/（原始 release/、release_bgm/ 未改动）")
-    print("[desync] 发布时用 release_diff/ 的成片；如需调整差异强度改 plan 表或 NOISE_STRENGTH")
+    print(f"[desync前置] 完成：{done}/{N_VARIANTS} 个差异化基础镜头 -> src_diff/")
+    print("[desync前置] 号3不desync；compose 将从此切块叠字，封面/插页文字居中。")
 
 
 # ---------------- AI 生成 BGM（MusicGen，本地） ----------------

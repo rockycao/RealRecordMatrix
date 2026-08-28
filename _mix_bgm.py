@@ -4,15 +4,14 @@
 - 从「高光片段」切入：用 ../bgm_highlight.json 的 start 秒，`-ss start -stream_loop -1` 起步；
   无高光条目的 BGM 从头开始。
 - 极简混音：原声100% + BGM(vol 0.5, 淡入0.8s) 直接 amix，NO aeval、NO sidechaincompress。
-输入：desync 净片（_release_diff_nobgm/ 优先）→ 输出覆盖 release_diff/（最终发布版）。
-"""
+输入：release/（desync 前置后 compose 产出的差异化净片）→ 输出 release_diff/（最终发布版）。"""
 import os, sys, json, shutil, subprocess
 sys.stdout.reconfigure(encoding='utf-8')
 FF = "ffmpeg"
 ws = os.path.dirname(os.path.abspath(__file__))
 d = os.path.join(ws, 'out', '20260828')
-diffd = os.path.join(d, 'release_diff')
-nobgm = os.path.join(d, '_release_diff_nobgm')
+rel_dir = os.path.join(d, 'release')       # 差异化净片（desync前置+compose产出）
+diffd = os.path.join(d, 'release_diff')    # 最终发布版
 bgmdir = os.path.join(os.path.dirname(ws), 'BGM_摆动版_4.5s')
 hlpath = os.path.join(os.path.dirname(ws), 'bgm_highlight.json')
 
@@ -62,9 +61,10 @@ def mix_one(src, bgm_ascii, start, dst, dur):
     r = subprocess.run(cmd, capture_output=True)
     return r.returncode, (r.stderr or b'')[-400:].decode('utf-8','ignore')
 
-# 优先从净片混
-variants = sorted(f for f in os.listdir(diffd) if f.startswith('variant') and f.endswith('.mp4'))
-full = sorted(f for f in os.listdir(nobgm) if f.endswith('.mp4')) if os.path.isdir(nobgm) else []
+# 源 = release/（差异化净片）；输出 diffd（release_diff 最终发布版）
+os.makedirs(diffd, exist_ok=True)
+variants = sorted(f for f in os.listdir(rel_dir) if f.startswith('variant') and f.endswith('.mp4'))
+rel_files = variants
 
 # 预复制 BGM 为 ASCII 名，规避 Windows 下 ffmpeg/文件路径对中文名的编码问题
 ascii_dir = os.path.join(d, '_bgm_ascii')
@@ -80,7 +80,7 @@ for i, f in enumerate(variants):
     bgm = ascii_pool[i % len(ascii_pool)]
     bgm_name = bgms[i % len(bgms)]
     start = high_start(bgm_name)
-    src = os.path.join(nobgm, f) if full else os.path.join(diffd, f)
+    src = os.path.join(rel_dir, f) if rel_files else os.path.join(diffd, f)
     if not os.path.exists(src):
         print(f'  !! 缺源 {f}'); continue
     dur = probe_dur(src)
